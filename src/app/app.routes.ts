@@ -1,3 +1,65 @@
 import { Routes } from '@angular/router';
+import { OwnerLayoutComponent } from './layouts/owner-layout/owner-layout.component';
+import { CashierLayoutComponent } from './layouts/cashier-layout/cashier-layout.component';
+import { StaffLayoutComponent } from './layouts/staff-layout/staff-layout.component';
+import { CustomerLayoutComponent } from './layouts/customer-layout/customer-layout.component';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+    {
+        path: 'owner',
+        component: OwnerLayoutComponent,
+        children: [
+            {
+                path: '',
+                loadChildren: () =>
+                    import('./features/owner/owner.routes').then((m) => m.ownerRoutes),
+            },
+        ],
+    },
+    {
+        path: 'cashier',
+        component: CashierLayoutComponent,
+        children: [
+            {
+                path: '',
+                loadChildren: () =>
+                    import('./features/cashier/cashier.routes').then(
+                        (m) => m.cashierRoutes
+                    ),
+            },
+        ],
+    },
+    {
+        path: 'staff',
+        component: StaffLayoutComponent,
+        children: [
+            {
+                path: '',
+                loadChildren: () =>
+                    import('./features/staff/staff.routes').then((m) => m.staffRoutes),
+            },
+        ],
+    },
+    {
+        path: 'customer',
+        component: CustomerLayoutComponent,
+        children: [
+            {
+                path: '',
+                loadChildren: () =>
+                    import('./features/customer/customer.routes').then(
+                        (m) => m.customerRoutes
+                    ),
+            },
+        ],
+    },
+    {
+        path: '',
+        redirectTo: 'customer',
+        pathMatch: 'full',
+    },
+    {
+        path: '**',
+        redirectTo: 'customer',
+    },
+];

@@ -1,0 +1,12 @@
+.dashboard {
+    padding: 16px;
+}
+
+.dashboard h2 {
+    margin: 0 0 8px 0;
+    color: #333;
+}
+
+.dashboard p {
+    color: #666;
+}

@@ -1,0 +1,21 @@
+<div class="layout-container">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>🧑‍💼 Staff Panel</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a routerLink="/staff/dashboard" routerLinkActive="active">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header class="top-header">
+            <h1>Nhân Viên</h1>
+        </header>
+        <div class="content-area">
+            <router-outlet></router-outlet>
+        </div>
+    </main>
+</div>

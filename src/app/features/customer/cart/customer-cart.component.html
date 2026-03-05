@@ -1,0 +1,84 @@
+<div class="cart-container">
+    <div class="header">
+        <h2>Giỏ hàng của bạn</h2>
+        <p>Các món ăn bạn đã chọn sẽ hiển thị ở đây.</p>
+    </div>
+
+    <!-- Khi giỏ hàng TRỐNG -->
+    <div class="empty-cart" *ngIf="cartItems.length === 0">
+        <mat-icon>remove_shopping_cart</mat-icon>
+        <p>Giỏ hàng đang trống!</p>
+        <button class="btn-shop-now" routerLink="/customer/dashboard">Quay lại chọn món</button>
+    </div>
+
+    <!-- Khi giỏ hàng CÓ MÓN ĂN -->
+    <div class="cart-list" *ngIf="cartItems.length > 0">
+        <div class="cart-item" *ngFor="let item of cartItems">
+            <!-- Cột trái Ảnh -->
+            <img [src]="item.imageUrl" [alt]="item.name" class="item-img" />
+
+            <!-- Cột phải Thông tin -->
+            <div class="item-info">
+
+                <!-- Hàng 1: Tên & Nút xóa -->
+                <div class="info-top">
+                    <h4 class="item-title">{{ item.name }}</h4>
+                    <button class="btn-delete" (click)="removeItem(item)">
+                        <mat-icon>delete_outline</mat-icon>
+                    </button>
+                </div>
+
+                <!-- Hàng 2: Giá -->
+                <div class="info-price">
+                    <span class="sale">{{ formatPrice(item.salePrice || item.price) }}</span>
+                    <span class="original" *ngIf="item.salePrice && item.salePrice < item.price">
+                        {{ formatPrice(item.price) }}
+                    </span>
+                </div>
+
+                <!-- Hàng 3: Ghi chú & Bộ đếm -->
+                <div class="item-actions">
+                    <!-- Nút mở khung ghi chú -->
+                    <button class="btn-note" (click)="item['showNote'] = !item['showNote']" *ngIf="!item.note">
+                        <mat-icon>add_circle_outline</mat-icon>
+                        <span>Thêm ghi chú</span>
+                    </button>
+                    <!-- Nếu đã có ghi chú rồi thì đổi nút thành "Sửa ghi chú" -->
+                    <button class="btn-note active-note" (click)="item['showNote'] = !item['showNote']"
+                        *ngIf="item.note">
+                        <mat-icon>edit</mat-icon>
+                        <span class="note-text-snippet">{{ item.note }}</span>
+                    </button>
+
+                    <div class="qty-control">
+                        <button class="btn-qty" (click)="decreaseQuantity(item)">
+                            <mat-icon>remove</mat-icon>
+                        </button>
+                        <span class="qty">{{ item.quantity }}</span>
+                        <button class="btn-qty" (click)="increaseQuantity(item)">
+                            <mat-icon>add</mat-icon>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hộp thoại nhập ghi chú (Chỉ hiện khi click) -->
+                <div class="note-input-container" *ngIf="item['showNote']">
+                    <input type="text" class="note-input" placeholder="Ví dụ: Ít đá, nhiều sữa..."
+                        [value]="item.note || ''" (blur)="updateNote(item, $event)"
+                        (keyup.enter)="updateNote(item, $event); item['showNote'] = false" #noteRef />
+                    <button class="btn-save-note"
+                        (click)="updateNote(item, {target: noteRef}); item['showNote'] = false">Lưu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thanh toán tạm tính -->
+        <div class="cart-summary">
+            <div class="summary-line">
+                <span>Tạm tính</span>
+                <span class="total-price">{{ formatPrice(totalAmount) }}</span>
+            </div>
+            <button class="btn-checkout">ĐẶT NGAY</button>
+        </div>
+    </div>
+</div>

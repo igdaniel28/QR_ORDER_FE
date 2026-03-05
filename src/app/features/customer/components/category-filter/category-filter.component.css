@@ -1,0 +1,60 @@
+/* ===== CATEGORY SECTION ===== */
+.category-section {
+    padding: 16px 20px 8px;
+}
+
+.category-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #333;
+    margin: 0 0 10px 0;
+}
+
+/* ===== CATEGORY LIST ===== */
+.category-list {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+}
+
+.category-list::-webkit-scrollbar {
+    display: none;
+}
+
+/* ===== CATEGORY CHIP ===== */
+.category-chip {
+    flex-shrink: 0;
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: 1.5px solid #E8A87C;
+    background-color: #FFF0E8;
+    color: #C97B45;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+
+    /* Bỏ viền xanh khi bấm vào */
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.category-chip:focus {
+    outline: none;
+}
+
+.category-chip:hover {
+    background-color: #F5D5C0;
+}
+
+.category-chip.active {
+    background-color: #E8752A;
+    color: #ffffff;
+    border-color: #E8752A;
+    box-shadow: 0 2px 8px rgba(232, 117, 42, 0.3);
+}

@@ -1,0 +1,55 @@
+<div class="menu-section">
+    <h3 class="section-title">Menu</h3>
+
+    <div class="loading-state" *ngIf="isLoading">Đang tải món ăn...</div>
+
+    <div class="product-list-vertical" *ngIf="!isLoading">
+
+        <!-- Lặp qua từng Nhóm Category -->
+        <ng-container *ngFor="let group of groupedProducts">
+            <h4 class="category-heading" [id]="'category-' + group.categoryId">{{ group.categoryName }}</h4>
+
+            <!-- Lặp qua từng sản phẩm trong Nhóm -->
+            <div class="menu-card" *ngFor="let product of group.products">
+                <!-- Ảnh -->
+                <div class="image-wrapper">
+                    <img [src]="product.imageUrl" [alt]="product.name" class="menu-image">
+                </div>
+
+                <!-- Thông tin -->
+                <div class="info-wrapper">
+                    <h5 class="menu-name">{{ product.name }}</h5>
+                    <p class="menu-desc" *ngIf="product.description">{{ product.description }}</p>
+
+                    <div class="menu-price-row">
+                        <!-- Giá bán -->
+                        <div class="price-box">
+                            <ng-container *ngIf="product.salePrice && product.salePrice < product.price; else noSale">
+                                <span class="current-price">{{ formatPrice(product.salePrice) }}</span>
+                                <span class="old-price">{{ formatPrice(product.price) }}</span>
+                            </ng-container>
+
+                            <ng-template #noSale>
+                                <span class="current-price">{{ formatPrice(product.price) }}</span>
+                            </ng-template>
+                        </div>
+
+                        <!-- Nút Thêm -->
+                        <button class="add-btn" (click)="addToCart(product)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                                class="bi bi-plus" viewBox="0 0 16 16">
+                                <path
+                                    d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </ng-container>
+
+        <div class="empty-state" *ngIf="groupedProducts.length === 0">
+            Không tìm thấy món nào trong danh mục này.
+        </div>
+    </div>
+</div>

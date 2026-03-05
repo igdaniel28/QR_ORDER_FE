@@ -1,0 +1,12 @@
+<div class="category-section">
+    <h3 class="category-title">Danh mục</h3>
+    <div class="category-list">
+        <button class="category-chip" [class.active]="selectedCategoryId === null" (click)="selectCategory(null)">
+            Tất cả
+        </button>
+        <button *ngFor="let cat of categories" class="category-chip" [class.active]="selectedCategoryId === cat.id"
+            (click)="selectCategory(cat.id)">
+            {{ cat.name }}
+        </button>
+    </div>
+</div>

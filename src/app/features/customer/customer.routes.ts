@@ -9,6 +9,13 @@ export const customerRoutes: Routes = [
             ),
     },
     {
+        path: 'cart',
+        loadComponent: () =>
+            import('./cart/customer-cart.component').then(
+                (m) => m.CustomerCartComponent
+            )
+    },
+    {
         path: '',
         redirectTo: 'dashboard',
         pathMatch: 'full',

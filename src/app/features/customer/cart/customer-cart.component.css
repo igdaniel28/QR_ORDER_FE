@@ -1,0 +1,344 @@
+.cart-container {
+    padding: 20px 20px 80px 20px;
+    /* Thêm padding dưới phòng nav và bill đè */
+    font-family: 'Nunito', sans-serif;
+}
+
+.header h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: #111;
+}
+
+.header p {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-cart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 0;
+    color: #8C6A53;
+}
+
+.empty-cart mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+    color: #E2E2E2;
+}
+
+.btn-shop-now {
+    margin-top: 24px;
+    padding: 10px 24px;
+    background: linear-gradient(135deg, #F08061 0%, #D86049 100%);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-shop-now:active {
+    transform: scale(0.95);
+}
+
+/* ===== CART LIST ===== */
+.cart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cart-item {
+    display: flex;
+    background: #F8F9FA;
+    /* Màu nền hơi xám nhẹ như ảnh nền của item trong list menu mới */
+    border-radius: 16px;
+    padding: 10px;
+    border: none;
+}
+
+.item-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 12px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* THÔNG TIN BÊN PHẢI (CHIA THÀNH 3 HÀNG RÕ RÀNG) */
+.item-info {
+    flex-grow: 1;
+    margin-left: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Hàng 1: Tên món + Nút xóa */
+.info-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2px;
+}
+
+.item-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #000;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    padding-right: 8px;
+    /* Tránh đè lên thùng rác */
+}
+
+.btn-delete {
+    background: transparent;
+    border: none;
+    color: #7A7A7A;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin-top: 2px;
+    /* Căn thùng rác vừa ngang với dòng đầu của Tên món */
+}
+
+.btn-delete mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+}
+
+.btn-delete:active {
+    transform: scale(0.9);
+}
+
+
+/* Hàng 2: Giá tiền */
+.info-price {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    /* Tách biệt với hàng dưới */
+}
+
+.info-price .sale {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #EB6B3E;
+    /* Cam nhận diện brand */
+}
+
+.info-price .original {
+    font-size: 0.85rem;
+    color: #A0A0A0;
+    text-decoration: line-through;
+}
+
+
+/* Hàng 3: ACTIONS IN CARD (Ghi chú & Bộ đếm) */
+.item-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: auto;
+}
+
+/* Nút Ghi Chú */
+.btn-note {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: #8D8D8D;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    text-decoration: underline;
+    /* Gạch chân text mờ giống thiết kế */
+}
+
+.btn-note mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    text-decoration: none;
+}
+
+.btn-note.active-note {
+    color: #EB6B3E;
+    /* Đổi màu cam khi có NOTE */
+    text-decoration: none;
+}
+
+.note-text-snippet {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+    max-width: 110px;
+}
+
+/* KHUNG NHẬP GHI CHÚ BÊN DƯỚI */
+.note-input-container {
+    display: flex;
+    gap: 4px;
+    margin-top: 10px;
+    animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.note-input {
+    flex-grow: 1;
+    background: #fff;
+    border: 1px solid #777;
+    /* Đường viền xám đen giống thiết kế */
+    border-radius: 4px;
+    /* Bo góc nhẹ */
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    outline: none;
+    color: #333;
+}
+
+.note-input:focus {
+    border-color: #007BFF;
+    /* Khi nhấp vào có chút viền xanh như trình duyệt mặc định */
+}
+
+.btn-save-note {
+    background: #EB6B3E;
+    /* Màu cam nhận diện */
+    color: white;
+    /* Chữ màu trắng */
+    border: none;
+    /* Bỏ viền */
+    border-radius: 4px;
+    font-size: 0.9rem;
+    padding: 0 12px;
+    cursor: pointer;
+}
+
+.btn-save-note:active {
+    background: #C45540;
+    /* Màu cam đậm khi ấn */
+}
+
+/* Bộ điều khiển số lượng dẹt dẹt giống hình */
+.qty-control {
+    display: flex;
+    align-items: center;
+    background: #EAEAEA;
+    /* nền xám */
+    border-radius: 30px;
+    padding: 0;
+    overflow: hidden;
+    /* Cắt góc viền */
+    height: 30px;
+}
+
+.btn-qty {
+    background: transparent;
+    border: none;
+    width: 32px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #FF8743;
+    /* Màu cam để nút + - nổi bật */
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-qty:active {
+    background: #D5D5D5;
+}
+
+.btn-qty mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.qty-control .qty {
+    font-size: 0.95rem;
+    font-weight: 800;
+    width: 34px;
+    text-align: center;
+    background-color: #ffffff;
+    /* Nền trắng bọc số lượng */
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== CART SUMMARY (Thanh toán) ===== */
+.cart-summary {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 2px dashed #E5E5E5;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.total-price {
+    font-size: 1.4rem;
+    color: #E26955;
+}
+
+.btn-checkout {
+    width: 100%;
+    padding: 16px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #EB6B3E 0%, #C45540 100%);
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(235, 107, 62, 0.4);
+}
+
+.btn-checkout:active {
+    transform: scale(0.98);
+}

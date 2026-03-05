@@ -1,0 +1,38 @@
+<div class="bestseller-section">
+    <h3 class="section-title">Bán chạy</h3>
+
+    <div class="product-list">
+        <div class="product-card" *ngFor="let product of products">
+            <img [src]="product.imageUrl" [alt]="product.name" class="product-image">
+            <div class="product-overlay"></div>
+
+            <div class="product-info">
+                <h4 class="product-name">{{ product.name }}</h4>
+
+                <div class="product-bottom">
+                    <div class="price-container">
+                        <!-- Nếu có salePrice, hiển thị cả giá cũ và giá mới -->
+                        <ng-container *ngIf="product.salePrice && product.salePrice < product.price; else noSale">
+                            <span class="old-price">{{ formatPrice(product.price) }}</span>
+                            <span class="current-price">{{ formatPrice(product.salePrice) }}</span>
+                        </ng-container>
+
+                        <!-- Nếu không có salePrice, giấu giá cũ và chỉ hiện giá gốc như giá hiện tại -->
+                        <ng-template #noSale>
+                            <span class="current-price">{{ formatPrice(product.price) }}</span>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nút thêm vào giỏ hàng nằm độc lập ở góc dưới phải thẻ -->
+            <button class="add-btn" (click)="addToCart(product)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-plus"
+                    viewBox="0 0 16 16">
+                    <path
+                        d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>

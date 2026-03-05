@@ -1,5 +1,7 @@
 .dashboard {
     width: 100%;
+    padding-bottom: 70px;
+    /* Nhường chỗ để không bị khuất nội dung dưới đáy */
 }
 
 /* ===== BANNER ===== */

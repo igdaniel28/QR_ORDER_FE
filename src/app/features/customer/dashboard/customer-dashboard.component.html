@@ -16,4 +16,13 @@
             </div>
         </div>
     </div>
+
+    <!-- ===== DANH MỤC ===== -->
+    <app-category-filter (categorySelected)="onCategoryChange($event)"></app-category-filter>
+
+    <!-- ===== BÁN CHẠY ===== -->
+    <app-bestseller-products></app-bestseller-products>
+
+    <!-- ===== MENU TẤT CẢ KHÁC ===== -->
+    <app-customer-product-list [categoryId]="selectedCategoryId"></app-customer-product-list>
 </div>

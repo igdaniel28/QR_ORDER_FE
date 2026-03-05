@@ -4,6 +4,8 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    /* Xóa hiệu ứng highlight xanh lam mặc định khi chạm (tap) trên thiết bị di động cho TOÀN BỘ element */
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {

@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { CustomerFooterComponent } from '../../features/customer/components/customer-footer/customer-footer.component';
 
 @Component({
     selector: 'app-customer-layout',
     standalone: true,
-    imports: [RouterOutlet],
+    imports: [RouterOutlet, CustomerFooterComponent],
     templateUrl: './customer-layout.component.html',
     styleUrl: './customer-layout.component.css'
 })

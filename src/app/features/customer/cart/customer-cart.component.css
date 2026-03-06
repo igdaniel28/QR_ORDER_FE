@@ -1,14 +1,54 @@
-.cart-container {
+﻿.cart-container {
     padding: 20px 20px 80px 20px;
-    /* Thêm padding dưới phòng nav và bill đè */
-    font-family: 'Nunito', sans-serif;
+    /* ThÃªm padding dÆ°á»›i phÃ²ng nav vÃ  bill Ä‘Ã¨ */
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
 }
 
 .header h2 {
     font-size: 1.5rem;
     font-weight: 800;
-    margin-bottom: 8px;
+    margin-bottom: 0;
+    /* Bá» margin bottom vÃ¬ header-content Ä‘Ã£ quáº£n lÃ½ */
     color: #111;
+}
+
+.btn-history {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    /* Khoáº£ng cÃ¡ch giá»¯a icon vÃ  text */
+    background-color: #F3F5FA;
+    /* XÃ¡m nháº¡t pha xanh nháº¹ */
+    color: #E26955;
+    /* Cam Ä‘á» chá»¯ */
+    border: none;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-history mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    color: #E26955;
+    /* CÃ¹ng mÃ u icon */
+}
+
+.btn-history:active {
+    transform: scale(0.95);
+    background-color: #E8EBF5;
 }
 
 .header p {
@@ -42,7 +82,7 @@
     color: white;
     border: none;
     border-radius: 20px;
-    font-family: 'Nunito', sans-serif;
+    font-family: 'Be Vietnam Pro', sans-serif;
     font-weight: 700;
     cursor: pointer;
     transition: transform 0.2s;
@@ -62,7 +102,7 @@
 .cart-item {
     display: flex;
     background: #F8F9FA;
-    /* Màu nền hơi xám nhẹ như ảnh nền của item trong list menu mới */
+    /* MÃ u ná»n hÆ¡i xÃ¡m nháº¹ nhÆ° áº£nh ná»n cá»§a item trong list menu má»›i */
     border-radius: 16px;
     padding: 10px;
     border: none;
@@ -76,7 +116,7 @@
     flex-shrink: 0;
 }
 
-/* THÔNG TIN BÊN PHẢI (CHIA THÀNH 3 HÀNG RÕ RÀNG) */
+/* THÃ”NG TIN BÃŠN PHáº¢I (CHIA THÃ€NH 3 HÃ€NG RÃ• RÃ€NG) */
 .item-info {
     flex-grow: 1;
     margin-left: 14px;
@@ -85,7 +125,7 @@
     justify-content: space-between;
 }
 
-/* Hàng 1: Tên món + Nút xóa */
+/* HÃ ng 1: TÃªn mÃ³n + NÃºt xÃ³a */
 .info-top {
     display: flex;
     justify-content: space-between;
@@ -102,7 +142,7 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
     padding-right: 8px;
-    /* Tránh đè lên thùng rác */
+    /* TrÃ¡nh Ä‘Ã¨ lÃªn thÃ¹ng rÃ¡c */
 }
 
 .btn-delete {
@@ -115,7 +155,7 @@
     justify-content: center;
     padding: 0;
     margin-top: 2px;
-    /* Căn thùng rác vừa ngang với dòng đầu của Tên món */
+    /* CÄƒn thÃ¹ng rÃ¡c vá»«a ngang vá»›i dÃ²ng Ä‘áº§u cá»§a TÃªn mÃ³n */
 }
 
 .btn-delete mat-icon {
@@ -129,20 +169,20 @@
 }
 
 
-/* Hàng 2: Giá tiền */
+/* HÃ ng 2: GiÃ¡ tiá»n */
 .info-price {
     display: flex;
     align-items: center;
     gap: 8px;
     margin-bottom: 8px;
-    /* Tách biệt với hàng dưới */
+    /* TÃ¡ch biá»‡t vá»›i hÃ ng dÆ°á»›i */
 }
 
 .info-price .sale {
     font-size: 1.1rem;
     font-weight: 800;
     color: #EB6B3E;
-    /* Cam nhận diện brand */
+    /* Cam nháº­n diá»‡n brand */
 }
 
 .info-price .original {
@@ -152,7 +192,7 @@
 }
 
 
-/* Hàng 3: ACTIONS IN CARD (Ghi chú & Bộ đếm) */
+/* HÃ ng 3: ACTIONS IN CARD (Ghi chÃº & Bá»™ Ä‘áº¿m) */
 .item-actions {
     display: flex;
     justify-content: space-between;
@@ -160,7 +200,7 @@
     margin-top: auto;
 }
 
-/* Nút Ghi Chú */
+/* NÃºt Ghi ChÃº */
 .btn-note {
     background: transparent;
     border: none;
@@ -172,7 +212,7 @@
     font-size: 0.8rem;
     cursor: pointer;
     text-decoration: underline;
-    /* Gạch chân text mờ giống thiết kế */
+    /* Gáº¡ch chÃ¢n text má» giá»‘ng thiáº¿t káº¿ */
 }
 
 .btn-note mat-icon {
@@ -184,7 +224,7 @@
 
 .btn-note.active-note {
     color: #EB6B3E;
-    /* Đổi màu cam khi có NOTE */
+    /* Äá»•i mÃ u cam khi cÃ³ NOTE */
     text-decoration: none;
 }
 
@@ -196,7 +236,7 @@
     max-width: 110px;
 }
 
-/* KHUNG NHẬP GHI CHÚ BÊN DƯỚI */
+/* KHUNG NHáº¬P GHI CHÃš BÃŠN DÆ¯á»šI */
 .note-input-container {
     display: flex;
     gap: 4px;
@@ -220,9 +260,9 @@
     flex-grow: 1;
     background: #fff;
     border: 1px solid #777;
-    /* Đường viền xám đen giống thiết kế */
+    /* ÄÆ°á»ng viá»n xÃ¡m Ä‘en giá»‘ng thiáº¿t káº¿ */
     border-radius: 4px;
-    /* Bo góc nhẹ */
+    /* Bo gÃ³c nháº¹ */
     padding: 6px 12px;
     font-size: 0.9rem;
     font-family: inherit;
@@ -232,16 +272,16 @@
 
 .note-input:focus {
     border-color: #007BFF;
-    /* Khi nhấp vào có chút viền xanh như trình duyệt mặc định */
+    /* Khi nháº¥p vÃ o cÃ³ chÃºt viá»n xanh nhÆ° trÃ¬nh duyá»‡t máº·c Ä‘á»‹nh */
 }
 
 .btn-save-note {
     background: #EB6B3E;
-    /* Màu cam nhận diện */
+    /* MÃ u cam nháº­n diá»‡n */
     color: white;
-    /* Chữ màu trắng */
+    /* Chá»¯ mÃ u tráº¯ng */
     border: none;
-    /* Bỏ viền */
+    /* Bá» viá»n */
     border-radius: 4px;
     font-size: 0.9rem;
     padding: 0 12px;
@@ -250,19 +290,19 @@
 
 .btn-save-note:active {
     background: #C45540;
-    /* Màu cam đậm khi ấn */
+    /* MÃ u cam Ä‘áº­m khi áº¥n */
 }
 
-/* Bộ điều khiển số lượng dẹt dẹt giống hình */
+/* Bá»™ Ä‘iá»u khiá»ƒn sá»‘ lÆ°á»£ng dáº¹t dáº¹t giá»‘ng hÃ¬nh */
 .qty-control {
     display: flex;
     align-items: center;
     background: #EAEAEA;
-    /* nền xám */
+    /* ná»n xÃ¡m */
     border-radius: 30px;
     padding: 0;
     overflow: hidden;
-    /* Cắt góc viền */
+    /* Cáº¯t gÃ³c viá»n */
     height: 30px;
 }
 
@@ -276,7 +316,7 @@
     justify-content: center;
     cursor: pointer;
     color: #FF8743;
-    /* Màu cam để nút + - nổi bật */
+    /* MÃ u cam Ä‘á»ƒ nÃºt + - ná»•i báº­t */
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -296,14 +336,14 @@
     width: 34px;
     text-align: center;
     background-color: #ffffff;
-    /* Nền trắng bọc số lượng */
+    /* Ná»n tráº¯ng bá»c sá»‘ lÆ°á»£ng */
     height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-/* ===== CART SUMMARY (Thanh toán) ===== */
+/* ===== CART SUMMARY (Thanh toÃ¡n) ===== */
 .cart-summary {
     margin-top: 24px;
     padding-top: 20px;
@@ -331,7 +371,7 @@
     border-radius: 30px;
     background: linear-gradient(135deg, #EB6B3E 0%, #C45540 100%);
     color: white;
-    font-family: 'Nunito', sans-serif;
+    font-family: 'Be Vietnam Pro', sans-serif;
     font-weight: 800;
     font-size: 1.1rem;
     border: none;

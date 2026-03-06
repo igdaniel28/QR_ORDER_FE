@@ -1,9 +1,9 @@
-.menu-section {
+﻿.menu-section {
     padding: 16px 20px 30px;
 }
 
 .section-title {
-    font-family: 'Nunito', sans-serif;
+    font-family: 'Be Vietnam Pro', sans-serif;
     font-size: 1.6rem;
     font-weight: 800;
     color: #000;
@@ -11,12 +11,12 @@
 }
 
 .category-heading {
-    font-family: 'Nunito', sans-serif;
+    font-family: 'Be Vietnam Pro', sans-serif;
     font-size: 1.1rem;
     font-weight: 600;
     color: #000;
     margin: 24px 0 2px 0;
-    /* Thu hẹp margin-bottom, tăng margin-top để nhóm cách biệt nhau */
+    /* Thu háº¹p margin-bottom, tÄƒng margin-top Ä‘á»ƒ nhÃ³m cÃ¡ch biá»‡t nhau */
 }
 
 .product-list-vertical {
@@ -30,7 +30,7 @@
     display: flex;
     background-color: #F8F9FA;
     border-radius: 16px;
-    /* Bo góc mềm mại như hình */
+    /* Bo gÃ³c má»m máº¡i nhÆ° hÃ¬nh */
     padding: 10px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
     border: 1px solid #f0f0f0;
@@ -64,7 +64,7 @@
 }
 
 .menu-name {
-    font-family: 'Nunito', sans-serif;
+    font-family: 'Be Vietnam Pro', sans-serif;
     font-size: 1rem;
     font-weight: 800;
     color: #111;
@@ -79,10 +79,10 @@
 }
 
 .menu-desc {
-    font-family: 'Nunito', sans-serif;
+    font-family: 'Be Vietnam Pro', sans-serif;
     font-size: 0.8rem;
     color: #8C6A53;
-    /* Nâu đồng tối hơn xíu gọn gàng */
+    /* NÃ¢u Ä‘á»“ng tá»‘i hÆ¡n xÃ­u gá»n gÃ ng */
     margin: 0 0 8px 0;
 
     display: -webkit-box;
@@ -98,7 +98,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    /* Để nút và chữ căn giữa dọc nhau */
+    /* Äá»ƒ nÃºt vÃ  chá»¯ cÄƒn giá»¯a dá»c nhau */
 }
 
 .price-box {
@@ -109,15 +109,15 @@
 }
 
 .current-price {
-    font-family: 'Nunito', sans-serif;
+    font-family: 'Be Vietnam Pro', sans-serif;
     font-size: 1.05rem;
     font-weight: 800;
     color: #E26955;
-    /* Đỏ cam trầm hơn */
+    /* Äá» cam tráº§m hÆ¡n */
 }
 
 .old-price {
-    font-family: 'Nunito', sans-serif;
+    font-family: 'Be Vietnam Pro', sans-serif;
     font-size: 0.75rem;
     text-decoration: line-through;
     color: #B3B3B3;
@@ -125,24 +125,31 @@
 
 /* ===== ADD BUTTON ===== */
 .add-btn {
-    width: 36px;
-    height: 36px;
-    /* Gradient đỏ cam chéo theo hình mẫu */
-    background: linear-gradient(135deg, #F08061 0%, #D86049 100%);
+    width: 30px;
+    height: 30px;
+    background-color: #E8752A;
     color: white;
     border: none;
-    border-radius: 12px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     flex-shrink: 0;
     padding: 0;
+    transition: all 0.2s ease-in-out;
 }
 
-.add-btn:active {
+.add-btn:active:not(:disabled) {
     transform: scale(0.95);
-    background: linear-gradient(135deg, #D86049 0%, #C45540 100%);
+}
+
+.add-btn.added {
+    background: #28a745;
+    /* Äá»•i mÃ u xanh bÃ¡o hiá»‡u thÃ nh cÃ´ng */
+    transform: scale(1.1);
+    /* PhÃ¬nh nháº¹ */
+    cursor: default;
 }
 
 .empty-state,
@@ -150,5 +157,5 @@
     text-align: center;
     padding: 30px 0;
     color: #666;
-    font-family: 'Nunito', sans-serif;
+    font-family: 'Be Vietnam Pro', sans-serif;
 }

@@ -1,13 +1,16 @@
-.bestseller-section {
-    padding: 16px 20px;
+﻿.bestseller-section {
+    padding: 16px 0;
+    /* Cho phÃ©p trÃ n lá» á»Ÿ cha */
 }
 
 .section-title {
-    font-family: 'Nunito', sans-serif;
+    font-family: 'Be Vietnam Pro', sans-serif;
     font-size: 1.3rem;
     font-weight: 800;
+    font-weight: 800;
     color: #000;
-    margin: 0 0 16px 0;
+    margin: 0 20px 16px 20px;
+    /* BÃ¹ láº¡i lá» hiá»ƒn thá»‹ cho thanh tiÃªu Ä‘á» */
 }
 
 /* ===== PRODUCT LIST SCROLL ===== */
@@ -15,7 +18,8 @@
     display: flex;
     gap: 16px;
     overflow-x: auto;
-    padding-bottom: 8px;
+    padding: 0 20px 8px 20px;
+    /* Táº¡o gá»‘i Ä‘áº§u lÃºc scroll giÃºp trÃ n mÆ°á»£t tá»›i vÃ´ táº­n gÃ³c mÃ©p pháº£i */
     scrollbar-width: none;
 }
 
@@ -37,7 +41,7 @@
     box-sizing: border-box;
 }
 
-/* Chiều cao tổng của card được quyết định bởi ảnh */
+/* Chiá»u cao tá»•ng cá»§a card Ä‘Æ°á»£c quyáº¿t Ä‘á»‹nh bá»Ÿi áº£nh */
 .product-image {
     width: 100%;
     height: 100%;
@@ -52,7 +56,7 @@
     left: 0;
     width: 100%;
     height: 60%;
-    /* Phủ từ dưới lên 60% chiều cao */
+    /* Phá»§ tá»« dÆ°á»›i lÃªn 60% chiá»u cao */
     background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 40%, rgba(0, 0, 0, 0) 100%);
     z-index: 1;
     pointer-events: none;
@@ -72,13 +76,13 @@
 }
 
 .product-name {
-    font-family: 'Nunito', sans-serif;
+    font-family: 'Be Vietnam Pro', sans-serif;
     color: #ffffff;
     font-size: 1.1rem;
     font-weight: 800;
     margin: 0 0 8px 0;
     line-height: 1.2;
-    /* Hiển thị tối đa 2 dòng */
+    /* Hiá»ƒn thá»‹ tá»‘i Ä‘a 2 dÃ²ng */
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -98,7 +102,7 @@
 }
 
 .old-price {
-    font-family: 'Nunito', sans-serif;
+    font-family: 'Be Vietnam Pro', sans-serif;
     color: #C2C2C2;
     font-size: 0.75rem;
     text-decoration: line-through;
@@ -106,9 +110,9 @@
 }
 
 .current-price {
-    font-family: 'Nunito', sans-serif;
+    font-family: 'Be Vietnam Pro', sans-serif;
     color: #FF5A3D;
-    /* Màu đỏ cam */
+    /* MÃ u Ä‘á» cam */
     font-size: 1.1rem;
     font-weight: 800;
 }
@@ -130,8 +134,18 @@
     cursor: pointer;
     z-index: 3;
     padding: 0;
+    transition: all 0.2s ease-in-out;
 }
 
-.add-btn:active {
+.add-btn:active:not(:disabled) {
     transform: scale(0.95);
+}
+
+.add-btn.added {
+    background-color: #28a745;
+    /* NÃºt Ä‘á»•i mÃ u Xanh lÃ¡ bÃ¡o thÃ nh cÃ´ng */
+    transform: scale(1.1);
+    /* PhÃ¬nh to nháº¹ xÃ­u hiá»‡u á»©ng success */
+    cursor: default;
+    /* KhÃ´ng cÃ²n trá» tay click spam Ä‘c */
 }

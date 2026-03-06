@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { CartService } from '../../services/cart.service';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { CustomerSnackbarComponent } from '../customer-snackbar/customer-snackbar.component';
 
 export interface Product {
     id: number;
@@ -24,7 +26,7 @@ export interface ProductGroup {
 @Component({
     selector: 'app-customer-product-list',
     standalone: true,
-    imports: [CommonModule],
+    imports: [CommonModule, MatSnackBarModule],
     templateUrl: './customer-product-list.component.html',
     styleUrl: './customer-product-list.component.css'
 })
@@ -32,11 +34,14 @@ export class CustomerProductListComponent implements OnInit, OnChanges {
     private http = inject(HttpClient);
     private router = inject(Router);
     private cartService = inject(CartService);
+    private snackBar = inject(MatSnackBar);
 
     @Input() categoryId: number | null = null;
 
     groupedProducts: ProductGroup[] = [];
     isLoading = false;
+    addedProducts: { [id: number]: boolean } = {}; // State tracking mảng button 
+
 
     ngOnInit() {
         this.loadProducts();
@@ -127,9 +132,26 @@ export class CustomerProductListComponent implements OnInit, OnChanges {
     }
 
     addToCart(product: Product) {
-        console.log('Thêm vào giỏ:', product);
+        if (this.addedProducts[product.id]) return; // Block trigger nếu đang xanh
 
-        // Đẩy State lên BehaviorSubject trong Cart Service
+        // Đổi màu Nút
+        this.addedProducts[product.id] = true;
+
+        // Bắn action vào Service
         this.cartService.addToCart(product);
+
+        // Hiển thị thông báo Toast với Component độc lập
+        this.snackBar.openFromComponent(CustomerSnackbarComponent, {
+            data: { message: 'Thêm vào giỏ hàng thành công' },
+            duration: 1000,
+            horizontalPosition: 'right',
+            verticalPosition: 'top',
+            panelClass: ['custom-success-snackbar', 'no-padding-snackbar']
+        });
+
+        // Trả Nút về bình thường
+        setTimeout(() => {
+            this.addedProducts[product.id] = false;
+        }, 1000);
     }
 }

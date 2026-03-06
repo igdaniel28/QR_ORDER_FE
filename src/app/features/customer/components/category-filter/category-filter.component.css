@@ -1,14 +1,16 @@
-/* ===== CATEGORY SECTION ===== */
+﻿/* ===== CATEGORY SECTION ===== */
 .category-section {
-    padding: 16px 20px 8px;
+    padding: 16px 0 8px;
+    /* Bá» lá» TrÃ¡i Pháº£i chá»‘ng cáº¯t cá»¥t Scroll */
 }
 
 .category-title {
-    font-family: 'Nunito', sans-serif;
+    font-family: 'Be Vietnam Pro', sans-serif;
     font-size: 1.1rem;
     font-weight: 800;
     color: #333;
-    margin: 0 0 10px 0;
+    margin: 0 20px 10px 20px;
+    /* Bá»• sung láº¡i lá» Ä‘á»ƒ Title lÃ¹i vÃ o */
 }
 
 /* ===== CATEGORY LIST ===== */
@@ -16,7 +18,9 @@
     display: flex;
     gap: 10px;
     overflow-x: auto;
-    padding-bottom: 4px;
+    padding: 0 20px 4px 20px;
+    /* Nhá»“i padding vÃ o mÃ ng trÆ°á»£t Ä‘á»ƒ báº¯t Ä‘áº§u váº«n cÃ¡ch 20px nhÆ°ng scroll trÃ´i viá»n mÆ°á»£t qua 0 */
+    scrollbar-width: none;
     scrollbar-width: none;
 }
 
@@ -32,14 +36,14 @@
     border: 1.5px solid #E8A87C;
     background-color: #FFF0E8;
     color: #C97B45;
-    font-family: 'Nunito', sans-serif;
+    font-family: 'Be Vietnam Pro', sans-serif;
     font-size: 0.85rem;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.25s ease;
     white-space: nowrap;
 
-    /* Bỏ viền xanh khi bấm vào */
+    /* Bá» viá»n xanh khi báº¥m vÃ o */
     outline: none;
     -webkit-tap-highlight-color: transparent;
 }

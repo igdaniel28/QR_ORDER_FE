@@ -1,0 +1,26 @@
+<div class="modal-container">
+    <h2 mat-dialog-title>Thêm bàn mới</h2>
+
+    <mat-dialog-content>
+        <form [formGroup]="tableForm" (ngSubmit)="onSubmit()">
+            <div class="form-field-wrapper">
+                <label for="tableName">Tên bàn ăn</label>
+                <div class="input-wrapper"
+                    [class.error]="tableForm.get('name')?.invalid && tableForm.get('name')?.touched">
+                    <input id="tableName" type="text" formControlName="name" placeholder="Ví dụ: Bàn 01, VIP 02..."
+                        autocomplete="off">
+                </div>
+                <div class="error-message" *ngIf="tableForm.get('name')?.invalid && tableForm.get('name')?.touched">
+                    Vui lòng nhập tên bàn
+                </div>
+            </div>
+        </form>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+        <button class="btn-cancel" (click)="onCancel()">Hủy bỏ</button>
+        <button class="btn-save" [disabled]="tableForm.invalid" (click)="onSubmit()">
+            Lưu bàn mới
+        </button>
+    </mat-dialog-actions>
+</div>

@@ -1,0 +1,27 @@
+<div class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Mã QR - {{ data.tableName }}</h2>
+            <button class="close-btn" (click)="closeModal()">
+                <mat-icon>close</mat-icon>
+            </button>
+        </div>
+
+        <div class="modal-body">
+            <p class="instruction-text">Khách hàng có thể quét mã này để gọi món tại bàn.</p>
+
+            <div class="qr-container">
+                <!-- Render QR code using native canvas -->
+                <canvas #qrCanvas></canvas>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn-cancel" (click)="closeModal()">Đóng</button>
+            <button class="btn-download" (click)="downloadQrCode()">
+                <mat-icon>download</mat-icon>
+                Tải Xuống
+            </button>
+        </div>
+    </div>
+</div>

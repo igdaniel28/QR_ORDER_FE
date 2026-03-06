@@ -41,7 +41,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 90px;
+    padding: 0 12px;
     height: 25px;
     background-color: #0681EA;
     color: #ffffff;

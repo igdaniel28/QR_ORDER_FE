@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { CartService } from '../../services/cart.service';
+import { environment } from '../../../../../environments/environment';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { CustomerSnackbarComponent } from '../customer-snackbar/customer-snackbar.component';
 
@@ -35,7 +36,7 @@ export class BestsellerProductsComponent implements OnInit {
     }
 
     loadBestSellers() {
-        this.http.get<any>('http://localhost:8386/api/products/best-sellers').subscribe({
+        this.http.get<any>(`${environment.apiUrl}/api/products/best-sellers`).subscribe({
             next: (res) => {
                 this.products = res.data || [];
             },

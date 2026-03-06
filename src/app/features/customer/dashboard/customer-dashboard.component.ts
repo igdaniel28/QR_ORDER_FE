@@ -4,6 +4,7 @@ import { CategoryFilterComponent } from '../components/category-filter/category-
 import { BestsellerProductsComponent } from '../components/bestseller-products/bestseller-products.component';
 import { CustomerProductListComponent } from '../components/customer-product-list/customer-product-list.component';
 import { MatIconModule } from '@angular/material/icon';
+import { environment } from '../../../../environments/environment';
 
 @Component({
     selector: 'app-customer-dashboard',
@@ -26,7 +27,8 @@ export class CustomerDashboardComponent {
     onSearch(keyword: string) {
         if (!keyword.trim()) return;
 
-        const url = `http://localhost:8386/api/products/search?keyword=${encodeURIComponent(keyword)}`;
+        // Lấy Backend Domain từ file environment
+        const url = `${environment.apiUrl}/api/products/search?keyword=${encodeURIComponent(keyword)}`;
         this.http.get<any>(url).subscribe({
             next: (res) => {
                 console.log('Kết quả tìm kiếm:', res);

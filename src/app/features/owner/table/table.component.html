@@ -1,0 +1,115 @@
+<div class="table-management-container">
+    <div class="search-filter-section">
+        <div class="search-frame">
+            <div class="search-bar-wrapper">
+                <div class="input-container search-input-group">
+                    <mat-icon class="search-icon">search</mat-icon>
+                    <input type="text" placeholder="Tìm kiếm bàn ăn (VD: Bàn 01)..." class="search-input">
+                </div>
+
+                <div class="input-container select-group">
+                    <select class="status-select">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="active">Đang sử dụng</option>
+                        <option value="empty">Bàn trống</option>
+                    </select>
+                    <mat-icon class="arrow-icon">expand_more</mat-icon>
+                </div>
+
+                <button class="search-button">
+                    Tìm kiếm
+                </button>
+            </div>
+        </div>
+
+        <div class="action-frame">
+            <button class="btn-add-table" (click)="addTable()">
+                <mat-icon>add</mat-icon>
+                Thêm bàn mới
+            </button>
+        </div>
+    </div>
+
+    <!-- Danh sách bàn -->
+    <div class="table-list-section">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th class="col-stt">STT</th>
+                    <th class="col-name">Tên bàn & Khu vực</th>
+                    <th class="col-status">Trạng thái</th>
+                    <th class="col-qr">Mã QR</th>
+                    <th class="col-actions">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngIf="tables && tables.length > 0; else noData">
+                    <tr *ngFor="let table of tables; let i = index">
+                        <td class="col-stt">{{ (currentPage * pageSize) + i + 1 }}</td>
+                        <td class="col-name">
+                            <div class="table-name-group">
+                                <span class="primary-name">{{ table.name }}</span>
+                                <!-- Chỗ này tạm thời để text cứng vì API hiện tại có vẻ chưa trả về khu vực rõ ràng, hoặc bạn có thể bổ sung sau -->
+                                <span class="sub-name">Khu vực chung</span>
+                            </div>
+                        </td>
+                        <td class="col-status">
+                            <!-- Theo design, màu sắc chữ/nền phụ thuộc trạng thái (ví dụ Đang trống, Đang có khách, Đã đặt) -->
+                            <span class="status-badge" [ngClass]="{
+                                'status-empty': table.status === 'AVAILABLE',
+                                'status-occupied': table.status === 'OCCUPIED',
+                                'status-reserved': table.status === 'RESERVED'
+                            }">
+                                <span class="status-dot"></span>
+                                {{ table.status === 'AVAILABLE' ? 'Đang trống' : (table.status === 'OCCUPIED' ? 'Đang có
+                                khách' : 'Đã đặt') }}
+                            </span>
+                        </td>
+                        <td class="col-qr">
+                            <span class="qr-badge qr-created" style="cursor: pointer;" (click)="openQrModal(table)"
+                                title="Bấm để xem mã QR">
+                                <mat-icon class="qr-icon">qr_code_2</mat-icon>
+                                Xem QR
+                            </span>
+                        </td>
+                        <td class="col-actions">
+                            <button class="action-btn edit-btn" title="Cập nhật">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+                            <button class="action-btn delete-btn" title="Xóa">
+                                <mat-icon>delete_outline</mat-icon>
+                            </button>
+                        </td>
+                    </tr>
+                </ng-container>
+                <ng-template #noData>
+                    <tr>
+                        <td colspan="5" class="no-data-cell">Không có dữ liệu bàn nào (Trang {{ currentPage + 1 }})</td>
+                    </tr>
+                </ng-template>
+            </tbody>
+        </table>
+
+        <!-- Phân trang -->
+        <div class="pagination-wrapper" *ngIf="totalElements > 0">
+            <div class="pagination-info">
+                Hiển thị {{ (currentPage * pageSize) + 1 }}-{{ Math.min((currentPage + 1) * pageSize, totalElements) }}
+                trong số {{ totalElements }} bàn
+            </div>
+
+            <div class="pagination-controls">
+                <button class="page-nav-btn" [disabled]="currentPage === 0"
+                    (click)="changePage(currentPage - 1)">Trước</button>
+
+                <ng-container *ngFor="let p of [].constructor(totalPages); let idx = index">
+                    <button class="page-num-btn" [class.active]="currentPage === idx" (click)="changePage(idx)">
+                        {{ idx + 1 }}
+                    </button>
+                </ng-container>
+
+                <button class="page-nav-btn" [disabled]="currentPage >= totalPages - 1"
+                    (click)="changePage(currentPage + 1)">Sau</button>
+            </div>
+        </div>
+    </div>
+</div>

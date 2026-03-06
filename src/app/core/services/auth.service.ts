@@ -1,11 +1,29 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, tap } from 'rxjs';
+
+interface LoginResponse {
+    accessToken: string;
+    [key: string]: any;
+}
 
 @Injectable({
     providedIn: 'root'
 })
 export class AuthService {
+    private http = inject(HttpClient);
     private tokenKey = 'auth_token';
     private roleKey = 'user_role';
+    private apiUrl = 'http://localhost:8386/api';
+
+    login(userName: string, password: string): Observable<LoginResponse> {
+        return this.http.post<LoginResponse>(`${this.apiUrl}/auth/login`, { userName, password }).pipe(
+            tap(response => {
+                this.setToken(response.accessToken);
+                this.setRole('OWNER');
+            })
+        );
+    }
 
     getToken(): string | null {
         if (typeof localStorage === 'undefined') return null;

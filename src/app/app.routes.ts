@@ -3,11 +3,21 @@ import { OwnerLayoutComponent } from './layouts/owner-layout/owner-layout.compon
 import { CashierLayoutComponent } from './layouts/cashier-layout/cashier-layout.component';
 import { StaffLayoutComponent } from './layouts/staff-layout/staff-layout.component';
 import { CustomerLayoutComponent } from './layouts/customer-layout/customer-layout.component';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
     {
+        path: 'owner/login',
+        loadComponent: () =>
+            import('./features/owner/login/login.component').then(
+                (m) => m.LoginComponent
+            ),
+    },
+    {
         path: 'owner',
         component: OwnerLayoutComponent,
+        canActivate: [authGuard],
+        data: { role: 'OWNER' },
         children: [
             {
                 path: '',

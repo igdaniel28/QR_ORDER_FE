@@ -9,6 +9,13 @@ export const ownerRoutes: Routes = [
             ),
     },
     {
+        path: 'tables',
+        loadComponent: () =>
+            import('./table/table.component').then(
+                (m) => m.TableComponent
+            ),
+    },
+    {
         path: '',
         redirectTo: 'dashboard',
         pathMatch: 'full',

@@ -59,7 +59,8 @@
         </ng-container>
 
         <div class="empty-state" *ngIf="groupedProducts.length === 0">
-            Không tìm thấy món nào trong danh mục này.
+            <span *ngIf="!errorMessage">Không tìm thấy món nào trong danh mục này.</span>
+            <span *ngIf="errorMessage" style="color: red; font-weight: bold;">{{ errorMessage }}</span>
         </div>
     </div>
 </div>

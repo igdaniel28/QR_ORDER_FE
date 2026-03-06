@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { CartService } from '../../services/cart.service';
+import { environment } from '../../../../../environments/environment';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { CustomerSnackbarComponent } from '../customer-snackbar/customer-snackbar.component';
 
@@ -40,27 +41,31 @@ export class CustomerProductListComponent implements OnInit, OnChanges {
 
     groupedProducts: ProductGroup[] = [];
     isLoading = false;
+    errorMessage: string | null = null;
     addedProducts: { [id: number]: boolean } = {}; // State tracking mảng button 
 
 
     ngOnInit() {
+        // Luôn luôn gọi API khi trang Customer Dashboard được mở (ngay cả khi quay lại từ thẻ Cart)
         this.loadProducts();
     }
 
     ngOnChanges(changes: SimpleChanges) {
-        if (changes['categoryId'] && !changes['categoryId'].firstChange) {
-            // Trường hợp 1: Nếu User chọn "Tất cả"
+        if (changes['categoryId']) {
+            // Khi User bấm chọn bất kỳ Category nào trên thanh cuộn ngang
             if (this.categoryId === 0 || this.categoryId === null) {
-                this.loadProducts(); // Load lại toàn bộ từ API
+                // Nếu chọn "Tất cả": chỉ load api nếu danh sách lỡ bị rỗng
+                if (this.groupedProducts.length === 0) {
+                    this.loadProducts();
+                }
             }
-            // Trường hợp 2: Khi User chọn một Danh mục cụ thể
             else {
-                // Nếu ta đã có sẵn toàn bộ data (tương đương lúc nãy đang ở "Tất cả")
-                // Thì ta chỉ việc cuộn tới thẻ Category đó mà không load lại API
+                // Nếu User chọn 1 danh mục cụ thể (ví dụ Lẩu)
                 if (this.groupedProducts.length > 1) {
+                    // Nếu đã có sẵn danh sách tất cả món, chỉ cẩn cuộn màn hình tới chỗ đó
                     this.scrollToCategory(this.categoryId);
                 } else {
-                    // Nếu đang ở 1 trang filter rời rạc thì mới gọi API bộ lọc
+                    // Nếu đang ở màn hình trống trơn thì mới gọi API bộ lọc
                     this.loadProducts();
                 }
             }
@@ -81,12 +86,14 @@ export class CustomerProductListComponent implements OnInit, OnChanges {
 
     loadProducts() {
         this.isLoading = true;
+        this.errorMessage = null;
 
-        let url = 'http://localhost:8386/api/products?page=0&size=100';
+        // Lấy Base API URL từ môi trường
+        let url = `${environment.apiUrl}/api/products?page=0&size=100`;
 
         // Nếu không có tất cả sản phẩm mà bắt buộc filter mới
         if (this.categoryId !== null && this.categoryId !== 0 && this.groupedProducts.length <= 1) {
-            url = `http://localhost:8386/api/products/category/${this.categoryId}`;
+            url = `${environment.apiUrl}/api/products/category/${this.categoryId}`;
         }
 
         this.http.get<any>(url).subscribe({
@@ -102,6 +109,7 @@ export class CustomerProductListComponent implements OnInit, OnChanges {
             },
             error: (err) => {
                 console.error('Lỗi khi tải danh sách món:', err);
+                this.errorMessage = `Lỗi mạng ròi: ${err.message || 'Không thể kết nối Backend'}`;
                 this.isLoading = false;
             }
         });

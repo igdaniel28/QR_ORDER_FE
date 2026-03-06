@@ -2,12 +2,12 @@
 <nav class="bottom-nav">
     <!-- Home Tab -->
     <a class="nav-item" routerLink="/customer/dashboard" routerLinkActive="active"
-        [routerLinkActiveOptions]="{exact: true}">
+        [routerLinkActiveOptions]="{exact: false}" queryParamsHandling="preserve">
         <mat-icon>home</mat-icon>
     </a>
 
     <!-- Cart Tab -->
-    <a class="nav-item" routerLink="/customer/cart" routerLinkActive="active">
+    <a class="nav-item" routerLink="/customer/cart" routerLinkActive="active" queryParamsHandling="preserve">
         <mat-icon>shopping_cart</mat-icon>
     </a>
 </nav>

@@ -1,68 +1,183 @@
 .layout-container {
   display: flex;
   min-height: 100vh;
+  font-family: 'Be Vietnam Pro', sans-serif;
 }
 
+/* ================================= */
+/* 1. SIDEBAR (TRẠNG THÁI MỞ RỘNG) */
+/* ================================= */
 .sidebar {
-  width: 260px;
-  background-color: #1a1a2e;
-  color: #ffffff;
+  width: 250px;
+  background-color: #FAFAFA;
+  /* Xám trắng cực nhạt */
+  border-right: 1px solid #EBEBEB;
   display: flex;
   flex-direction: column;
+  transition: width 0.3s ease;
+  /* Chuyển động width mượt */
+  position: relative;
 }
 
+/* Header & Logo */
 .sidebar-header {
-  padding: 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 30px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: padding 0.3s ease;
 }
 
-.sidebar-header h2 {
-  margin: 0;
-  font-size: 1.2rem;
+.logo-img {
+  width: 130px;
+  /* Chiều rộng mặc định khi mở */
+  height: auto;
+  transition: width 0.3s ease;
+  /* Co giãn mượt mà khi đổi size */
 }
 
+/* Menu Điều Hướng */
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  padding: 10px 0;
+  padding: 10px 16px;
+  gap: 8px;
+  /* Khoảng cách giữa các mục */
+  flex-grow: 1;
+  /* Đẩy footer xuống đáy */
 }
 
-.sidebar-nav a {
+.nav-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 20px;
-  color: rgba(255, 255, 255, 0.7);
+  gap: 16px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  /* Bo góc mềm mại */
+  color: #111;
+  /* Đen nhạt */
   text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  position: relative;
+}
+
+.nav-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Trạng thái Hover Menu */
+.nav-item:hover {
+  background-color: #F1F1F1;
+}
+
+/* Trạng thái Đang Chọn (Active) */
+.nav-item.active {
+  background-color: #F8E3DD;
+  /* Nền da/nâu nhạt đỏ cam */
+  color: #DB5441;
+  /* Chữ đỏ cam */
+}
+
+/* FOOTER THU GỌN */
+.sidebar-footer {
+  padding: 20px 16px;
+  display: flex;
+  justify-content: flex-start;
+  border-top: 1px solid transparent;
+}
+
+.btn-collapse {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  width: 100%;
+  border-radius: 12px;
+  color: #111;
+  font-weight: 700;
+  font-size: 1.05rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
   transition: all 0.3s ease;
+  white-space: nowrap;
 }
 
-.sidebar-nav a:hover,
-.sidebar-nav a.active {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+.btn-collapse:hover {
+  background-color: #EBEBEB;
 }
 
+.collapse-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+  /* Mũi tên xoay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+/* ================================= */
+/* 2. SIDEBAR (TRẠNG THÁI THU GỌN)   */
+/* ================================= */
+.sidebar.collapsed {
+  width: 80px;
+}
+
+/* Giảm padding logo vừa khung chữ */
+.sidebar.collapsed .sidebar-header {
+  padding: 30px 10px;
+}
+
+/* Thu nhỏ ảnh Logo khi Collapse Sidebar */
+.sidebar.collapsed .logo-img {
+  width: 50px;
+  /* Kích thước nhỏ khi Sidebar thu gọn lại 80px */
+}
+
+/* Căn Icon Menu ra giữa, Ẩn chữ */
+.sidebar.collapsed .nav-item {
+  padding: 14px 0;
+  justify-content: center;
+}
+
+.sidebar.collapsed .nav-label {
+  display: none;
+}
+
+/* Căn nút Toggle ra giữa, Lật dao động 180 độ Mũi Tên */
+.sidebar.collapsed .btn-collapse {
+  padding: 14px 0;
+  justify-content: center;
+}
+
+.sidebar.collapsed .collapse-icon {
+  transform: rotate(180deg);
+}
+
+
+/* ================================= */
+/* 3. MAIN CONTENT                 */
+/* ================================= */
 .main-content {
   flex: 1;
-  background-color: #f5f5f5;
+  background-color: #F8F9FB;
+  /* Nền chính trong xám lạnh hơn */
   display: flex;
   flex-direction: column;
 }
 
-.top-header {
-  padding: 16px 24px;
-  background-color: #ffffff;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
-}
-
-.top-header h1 {
-  margin: 0;
-  font-size: 1.4rem;
-  color: #333;
-}
-
 .content-area {
-  padding: 24px;
+  padding: 30px;
   flex: 1;
 }

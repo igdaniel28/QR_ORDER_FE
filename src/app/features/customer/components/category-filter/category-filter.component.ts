@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, Output, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../../../environments/environment';
 
 export interface Category {
     id: number;
@@ -27,7 +28,7 @@ export class CategoryFilterComponent implements OnInit {
     }
 
     loadCategories() {
-        this.http.get<any>('http://localhost:8386/api/category').subscribe({
+        this.http.get<any>(`${environment.apiUrl}/api/category`).subscribe({
             next: (res) => {
                 this.categories = res.data || res;
             },

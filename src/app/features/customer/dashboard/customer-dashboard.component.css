@@ -6,14 +6,16 @@
 
 /* ===== BANNER ===== */
 .banner-section {
-    width: 430px;
+    width: 100%;
+    max-width: 430px;
     height: 213px;
     overflow: visible;
     position: relative;
 }
 
 .banner-image {
-    width: 430px;
+    width: 100%;
+    max-width: 430px;
     height: 213px;
     object-fit: cover;
     object-position: center top;

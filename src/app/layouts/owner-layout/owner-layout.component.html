@@ -1,19 +1,61 @@
 <div class="layout-container">
-  <aside class="sidebar">
+  <!-- START SIDEBAR -->
+  <aside class="sidebar" [ngClass]="{'collapsed': isSidebarCollapsed}">
     <div class="sidebar-header">
-      <h2>👑 Owner Panel</h2>
+      <img src="https://pub-ac9c33bcedf44c9ab398436e6d5a4089.r2.dev/upload/logoVibeFoodie.png" alt="Vibe Foodie Logo"
+        class="logo-img">
     </div>
+
     <nav class="sidebar-nav">
-      <a routerLink="/owner/dashboard" routerLinkActive="active">
-        <span class="nav-icon">📊</span>
-        <span>Dashboard</span>
+      <!-- 1. Dashboard -->
+      <a routerLink="/owner/dashboard" routerLinkActive="active" class="nav-item">
+        <mat-icon class="nav-icon">dashboard</mat-icon>
+        <span class="nav-label">Dashboard</span>
+      </a>
+
+      <!-- 2. Bàn -->
+      <a routerLink="/owner/tables" routerLinkActive="active" class="nav-item">
+        <mat-icon class="nav-icon">table_restaurant</mat-icon>
+        <span class="nav-label">Bàn</span>
+      </a>
+
+      <!-- 3. Menu -->
+      <a routerLink="/owner/menu" routerLinkActive="active" class="nav-item">
+        <mat-icon class="nav-icon">restaurant_menu</mat-icon>
+        <span class="nav-label">Menu</span>
+      </a>
+
+      <!-- 4. Danh mục -->
+      <a routerLink="/owner/categories" routerLinkActive="active" class="nav-item">
+        <mat-icon class="nav-icon">category</mat-icon>
+        <span class="nav-label">Danh mục</span>
+      </a>
+
+      <!-- 5. Khuyến mãi -->
+      <a routerLink="/owner/promotions" routerLinkActive="active" class="nav-item">
+        <mat-icon class="nav-icon">local_offer</mat-icon>
+        <span class="nav-label">Khuyến mãi</span>
+      </a>
+
+      <!-- 6. Nhân viên -->
+      <a routerLink="/owner/staff" routerLinkActive="active" class="nav-item">
+        <mat-icon class="nav-icon">people</mat-icon>
+        <span class="nav-label">Nhân viên</span>
       </a>
     </nav>
+
+    <!-- NÚT THU GỌN -->
+    <div class="sidebar-footer">
+      <button class="btn-collapse" (click)="toggleSidebar()">
+        <mat-icon class="collapse-icon">arrow_back_ios_new</mat-icon>
+        <span class="nav-label">Thu gọn</span>
+      </button>
+    </div>
   </aside>
+  <!-- END SIDEBAR -->
+
+  <!-- START MAIN CONTENT -->
   <main class="main-content">
-    <header class="top-header">
-      <h1>Quản Lý Cửa Hàng</h1>
-    </header>
     <div class="content-area">
       <router-outlet></router-outlet>
     </div>

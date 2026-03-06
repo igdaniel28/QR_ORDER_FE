@@ -2,8 +2,10 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { CartService, CartItem } from '../services/cart.service';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../../environments/environment';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { CustomerSnackbarComponent } from '../components/customer-snackbar/customer-snackbar.component';
 
@@ -18,7 +20,10 @@ export class CustomerCartComponent implements OnInit {
 
     private cartService = inject(CartService);
     private snackBar = inject(MatSnackBar);
+    private http = inject(HttpClient);
+    private router = inject(Router);
     cartItems: CartItem[] = [];
+    isSubmitting = false;
 
     ngOnInit(): void {
         this.cartService.cartItems$.subscribe(items => {
@@ -62,5 +67,62 @@ export class CustomerCartComponent implements OnInit {
     updateNote(item: CartItem, event: any) {
         const newNote = event.target.value;
         this.cartService.updateNote(item.id, newNote);
+    }
+
+    submitOrder() {
+        if (this.cartItems.length === 0) return;
+
+        // Lấy tableId từ sessionStorage
+        const tableIdStr = sessionStorage.getItem('tableId');
+        if (!tableIdStr) {
+            this.snackBar.open('Không tìm thấy thông tin Bàn! Vui lòng quét lại QR mã.', 'Đóng', { duration: 3000 });
+            return;
+        }
+
+        const tableId = parseInt(tableIdStr, 10);
+        this.isSubmitting = true;
+
+        // Chuẩn bị payload theo cấu trúc BE yêu cầu
+        // {"tableId": 1, "orderDetails": [{"productId": 1, "quantity": 2, "price": 100000, "note": "Ít đá"}]}
+        const orderPayload = {
+            tableId: tableId,
+            orderDetails: this.cartItems.map(item => ({
+                productId: item.id,
+                quantity: item.quantity,
+                price: item.salePrice ? item.salePrice : item.price,
+                note: item.note || ''
+            }))
+        };
+
+        const url = `${environment.apiUrl}/api/orders`;
+
+        this.http.post(url, orderPayload).subscribe({
+            next: (response) => {
+                this.isSubmitting = false;
+
+                // Clear giỏ hàng sau khi đặt thành công
+                this.cartService.clearCart();
+
+                // Hiện thông báo Custom xanh
+                this.snackBar.openFromComponent(CustomerSnackbarComponent, {
+                    data: { message: 'Đặt thành công! Bếp đang chuẩn bị món.', cssClass: 'success' },
+                    duration: 3000,
+                    horizontalPosition: 'right',
+                    verticalPosition: 'top',
+                    panelClass: ['custom-success-snackbar', 'no-padding-snackbar']
+                });
+
+                // Chuyển sang trang lịch sử đơn hàng
+                this.router.navigate(['/customer/order-history']);
+            },
+            error: (err: any) => {
+                console.error('Lỗi khi đặt hàng:', err);
+                this.isSubmitting = false;
+                this.snackBar.open(`Lỗi: ${err.error?.message || 'Không thể đặt đơn. Hãy thử lại!'}`, 'X', {
+                    duration: 4000,
+                    panelClass: ['error-snackbar']
+                });
+            }
+        });
     }
 }

@@ -80,10 +80,11 @@
         <!-- Thanh toán tạm tính -->
         <div class="cart-summary">
             <div class="summary-line">
-                <span>Tạm tính</span>
+                <span class="label-tam-tinh">Tạm tính</span>
                 <span class="total-price">{{ formatPrice(totalAmount) }}</span>
             </div>
-            <button class="btn-checkout">ĐẶT NGAY</button>
+            <button class="btn-checkout" (click)="submitOrder()" [disabled]="isSubmitting">
+                {{ isSubmitting ? 'ĐANG ĐẶT...' : 'ĐẶT NGAY' }}
+            </button>
         </div>
     </div>
-</div>

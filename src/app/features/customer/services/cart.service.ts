@@ -82,6 +82,10 @@ export class CartService {
         this.cartItems.next(updatedItems);
     }
 
+    clearCart() {
+        this.cartItems.next([]);
+    }
+
     updateNote(productId: number, note: string) {
         const currentItems = this.getCartItems();
         const item = currentItems.find(i => i.id === productId);

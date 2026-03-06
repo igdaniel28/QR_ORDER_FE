@@ -38,6 +38,8 @@ export class CustomerProductListComponent implements OnInit, OnChanges {
     private snackBar = inject(MatSnackBar);
 
     @Input() categoryId: number | null = null;
+    @Input() searchResults: Product[] | null = null;
+    @Input() isSearching = false;
 
     groupedProducts: ProductGroup[] = [];
     isLoading = false;
@@ -46,11 +48,33 @@ export class CustomerProductListComponent implements OnInit, OnChanges {
 
 
     ngOnInit() {
-        // Luôn luôn gọi API khi trang Customer Dashboard được mở (ngay cả khi quay lại từ thẻ Cart)
-        this.loadProducts();
+        // Luôn luôn gọi API khi trang Customer Dashboard được mở nếu không phải đang tìm kiếm
+        if (!this.isSearching) {
+            this.loadProducts();
+        }
     }
 
     ngOnChanges(changes: SimpleChanges) {
+        if (this.isSearching) {
+            // Khi đang tìm kiếm, nhận kết quả và gán thẳng vào một nhóm duy nhất tên là "Kết quả tìm kiếm"
+            if (changes['searchResults'] && this.searchResults) {
+                this.groupedProducts = [{
+                    categoryId: -1,
+                    categoryName: 'Kết quả tìm kiếm',
+                    products: this.searchResults
+                }];
+                this.errorMessage = null;
+            }
+            return;
+        }
+
+        // Khi thoát khỏi chế độ tìm kiếm, trả lại danh sách món ăn ban đầu
+        if (changes['isSearching'] && !this.isSearching && !changes['isSearching'].firstChange) {
+            this.groupedProducts = [];
+            this.loadProducts();
+            return;
+        }
+
         if (changes['categoryId']) {
             // Khi User bấm chọn bất kỳ Category nào trên thanh cuộn ngang
             if (this.categoryId === 0 || this.categoryId === null) {

@@ -41,3 +41,37 @@
 .nav-item.active {
     color: #EB6B3E;
 }
+
+/* ===== CART BADGE ===== */
+.cart-link {
+    position: relative;
+    /* Ä á»ƒ lÃ m má»‘c cho badge */
+}
+
+.cart-badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background-color: #f89808;
+    color: white;
+    font-size: 0.7rem;
+    /* To lÃªn tÃ­ xÃ­u thui */
+    font-weight: 800;
+    /* Ä áº­m nÃ©t gá» n hÆ¡n 'bold' vÃ¬ 'bold' vÃ  800 nhiá» u font sáº½ khÃ¡c nhau */
+    font-family: 'Be Vietnam Pro', sans-serif;
+    border-radius: 12px;
+    /* DÃ¹ng px thay vÃ¬ 50% Ä‘á»ƒ bÃ³p text dÃ i ra thÃ¬ nÃ³ thÃ nh cÃ¡i kÃ©n (Pill) chá»© ko thÃ nh báº§u dá»¥c (Oval)*/
+    min-width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    /* KÃ©o dÃ£n lá»  */
+    border: 2px solid #F1F1F1;
+    box-sizing: border-box;
+    /* Viá» n giá»¯ bÃªn trong cho gá» n */
+    z-index: 10;
+    line-height: 1;
+    /* CÃ¢n láº¡i center dá» c */
+}

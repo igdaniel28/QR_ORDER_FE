@@ -1,4 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, PLATFORM_ID, Inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { CategoryFilterComponent } from '../components/category-filter/category-filter.component';
 import { BestsellerProductsComponent } from '../components/bestseller-products/bestseller-products.component';
@@ -6,6 +7,8 @@ import { CustomerProductListComponent } from '../components/customer-product-lis
 import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { environment } from '../../../../environments/environment';
+import { OrderService } from '../services/order.service';
+import { CartService } from '../services/cart.service';
 
 @Component({
     selector: 'app-customer-dashboard',
@@ -14,12 +17,48 @@ import { environment } from '../../../../environments/environment';
     templateUrl: './customer-dashboard.component.html',
     styleUrl: './customer-dashboard.component.css'
 })
-export class CustomerDashboardComponent {
+export class CustomerDashboardComponent implements OnInit {
     private http = inject(HttpClient);
+    private orderService = inject(OrderService);
+    private cartService = inject(CartService);
+    private platformId = inject(PLATFORM_ID);
 
     searchResults: any[] | null = null;
     selectedCategoryId: number | null = null;
     isSearching = false;
+
+    ngOnInit(): void {
+        // Guard: chỉ chạy trên Browser, tránh crash khi SSR
+        if (!isPlatformBrowser(this.platformId)) return;
+
+        const tableIdStr = sessionStorage.getItem('tableId');
+        if (!tableIdStr) return;
+
+        // Chỉ check active order nếu giỏ hàng đang trống
+        // (Tránh xóa mất món khách vừa thêm vào nhưng chưa đặt)
+        const currentCart = this.cartService.getCartItems();
+        if (currentCart.length > 0) return;
+
+        const tableId = parseInt(tableIdStr, 10);
+
+        this.orderService.getActiveOrder(tableId).subscribe({
+            next: (res) => {
+                if (res.status === 200 && res.data) {
+                    // 🟢 200 OK: Bàn đang có đơn UNPAID -> đồng bộ vào giỏ hàng
+                    this.cartService.syncCartFromApi(res.data.items);
+                    localStorage.setItem('order_id', res.data.id.toString());
+                }
+            },
+            error: (err: any) => {
+                if (err.status === 404) {
+                    // 🔴 404: Bàn trống → không làm gì, giỏ hàng giữ nguyên
+                    localStorage.removeItem('order_id');
+                } else {
+                    console.error('Lỗi check trạng thái bàn:', err);
+                }
+            }
+        });
+    }
 
     onCategoryChange(categoryId: number | null) {
         console.log('Category selected:', categoryId);

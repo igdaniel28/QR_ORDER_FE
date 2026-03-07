@@ -40,10 +40,10 @@ export class CustomerDashboardComponent implements OnInit {
         const tableIdStr = sessionStorage.getItem('tableId');
         if (!tableIdStr) return;
 
-        // Chỉ check active order nếu giỏ hàng đang trống
-        // (Tránh xóa mất món khách vừa thêm vào nhưng chưa đặt)
+        // Nếu đã có order_id (đã đặt đơn rồi) hoặc giỏ hàng đang có món → không sync lại
+        const existingOrderId = localStorage.getItem('order_id');
         const currentCart = this.cartService.getCartItems();
-        if (currentCart.length > 0) return;
+        if (existingOrderId || currentCart.length > 0) return;
 
         const tableId = parseInt(tableIdStr, 10);
 

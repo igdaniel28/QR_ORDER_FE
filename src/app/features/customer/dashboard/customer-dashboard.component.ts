@@ -9,6 +9,7 @@ import { CommonModule } from '@angular/common';
 import { environment } from '../../../../environments/environment';
 import { OrderService } from '../services/order.service';
 import { CartService } from '../services/cart.service';
+import { PromotionService, Promotion } from '../services/promotion.service';
 
 @Component({
     selector: 'app-customer-dashboard',
@@ -21,15 +22,20 @@ export class CustomerDashboardComponent implements OnInit {
     private http = inject(HttpClient);
     private orderService = inject(OrderService);
     private cartService = inject(CartService);
+    private promotionService = inject(PromotionService);
     private platformId = inject(PLATFORM_ID);
 
     searchResults: any[] | null = null;
     selectedCategoryId: number | null = null;
     isSearching = false;
+    currentPromotion: Promotion | null = null;
 
     ngOnInit(): void {
         // Guard: chỉ chạy trên Browser, tránh crash khi SSR
         if (!isPlatformBrowser(this.platformId)) return;
+
+        // Luôn luôn load Promotion bất kể trạng thái bàn
+        this.fetchPromotion();
 
         const tableIdStr = sessionStorage.getItem('tableId');
         if (!tableIdStr) return;
@@ -57,6 +63,18 @@ export class CustomerDashboardComponent implements OnInit {
                     console.error('Lỗi check trạng thái bàn:', err);
                 }
             }
+        });
+    }
+
+    fetchPromotion() {
+        this.promotionService.getPromotions().subscribe({
+            next: (res) => {
+                if (res.status === 200 && res.data && res.data.content && res.data.content.length > 0) {
+                    // Lấy promotion đầu tiên
+                    this.currentPromotion = res.data.content[0];
+                }
+            },
+            error: (err) => console.error('Lỗi lấy Promotion:', err)
         });
     }
 

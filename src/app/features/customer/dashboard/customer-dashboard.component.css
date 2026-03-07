@@ -74,3 +74,74 @@
     border-color: #0681EA;
     background-color: #ffffff;
 }
+
+/* ===== PROMOTION (ƯU ĐÃI) ===== */
+.promotion-section {
+    padding: 16px 20px 0 20px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #333;
+    margin-bottom: 12px;
+}
+
+.promo-card {
+    background-color: #FFF7E8;
+    /* Màu nền kem be nhẹ */
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    /* Viền mờ nhẹ nhàng */
+    min-height: 100px;
+}
+
+.promo-content {
+    flex: 1;
+    padding-right: 12px;
+}
+
+.promo-name {
+    color: #C67041;
+    /* Màu chữ cam gạch/đất */
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin: 0 0 6px 0;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.promo-desc {
+    color: #925D42;
+    /* Màu nâu nhạt cho chữ mô tả */
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Khối hình tròn chứa ảnh bên phải */
+.promo-image-wrapper {
+    width: 90px;
+    height: 90px;
+    background-color: rgba(255, 230, 190, 0.4);
+    /* Vòng tròn mờ ảo phía sau */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.promo-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}

@@ -83,22 +83,26 @@ export class CustomerCartComponent implements OnInit {
         this.isSubmitting = true;
 
         // Chuẩn bị payload theo cấu trúc BE yêu cầu
-        // {"tableId": 1, "orderDetails": [{"productId": 1, "quantity": 2, "price": 100000, "note": "Ít đá"}]}
+        // {"tableId": 1, "items": [{"productId": 1, "quantity": 2, "note": "Ít đá"}]}
         const orderPayload = {
             tableId: tableId,
-            orderDetails: this.cartItems.map(item => ({
+            items: this.cartItems.map(item => ({
                 productId: item.id,
                 quantity: item.quantity,
-                price: item.salePrice ? item.salePrice : item.price,
-                note: item.note || ''
+                note: item.note || null
             }))
         };
 
         const url = `${environment.apiUrl}/api/orders`;
 
         this.http.post(url, orderPayload).subscribe({
-            next: (response) => {
+            next: (response: any) => {
                 this.isSubmitting = false;
+
+                // Điểm số 3: Lưu order_id vào localStorage để giữ phiên
+                if (response?.data?.id) {
+                    localStorage.setItem('order_id', response.data.id.toString());
+                }
 
                 // Clear giỏ hàng sau khi đặt thành công
                 this.cartService.clearCart();

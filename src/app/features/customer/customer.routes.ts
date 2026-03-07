@@ -16,6 +16,13 @@ export const customerRoutes: Routes = [
             )
     },
     {
+        path: 'order-history',
+        loadComponent: () =>
+            import('./order-history/order-history.component').then(
+                (m) => m.OrderHistoryComponent
+            )
+    },
+    {
         path: '',
         redirectTo: 'dashboard',
         pathMatch: 'full',

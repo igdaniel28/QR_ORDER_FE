@@ -94,4 +94,22 @@ export class CartService {
             this.cartItems.next([...currentItems]);
         }
     }
+
+    /**
+     * Đồng bộ giỏ hàng từ API Backend khi bàn đang có đơn UNPAID.
+     * Dùng khi khách quét QR vào bàn đang có người ăn dở.
+     */
+    syncCartFromApi(apiItems: any[]) {
+        const syncedItems: CartItem[] = apiItems.map(item => ({
+            id: item.productId || item.id,
+            name: item.productName || 'Sản phẩm',
+            imageUrl: item.imageUrl || '',
+            price: item.price,
+            salePrice: null,
+            quantity: item.quantity,
+            note: item.note || '',
+            showNote: false
+        }));
+        this.cartItems.next(syncedItems);
+    }
 }

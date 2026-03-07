@@ -1,0 +1,63 @@
+<div class="history-container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <button class="btn-back" routerLink="/customer/dashboard">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+        <h2>Lịch sử Đơn Hàng</h2>
+        <div style="width: 40px;"></div> <!-- Spacer -->
+    </div>
+
+    <!-- LOADING STATE -->
+    <div class="loading-state" *ngIf="isLoading && !orderData">
+        <mat-icon class="spin">refresh</mat-icon>
+        <p>Đang tải đơn hàng...</p>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" *ngIf="!isLoading && !orderData">
+        <mat-icon>receipt_long</mat-icon>
+        <p>Bạn chưa có đơn hàng nào tại bàn này!</p>
+        <button class="btn-primary" routerLink="/customer/dashboard">Xem Menu ngay</button>
+    </div>
+
+    <!-- ORDER DATA -->
+    <div class="order-content" *ngIf="orderData">
+
+        <!-- THÔNG TIN CHUNG BÀN -->
+        <div class="order-card summary-card">
+            <div class="card-header">
+                <h3>Bàn: {{ orderData.tableName }}</h3>
+                <span class="status-badge" [ngClass]="orderData.status | lowercase">
+                    {{ getStatusText(orderData.status) }}
+                </span>
+            </div>
+            <div class="divider"></div>
+            <div class="total-row">
+                <span>Tổng tiền:</span>
+                <span class="highlight-price">{{ formatPrice(orderData.totalPrice) }}</span>
+            </div>
+        </div>
+
+        <!-- DANH SÁCH MÓN ĂN -->
+        <h3 class="section-title">Danh sách món đã gọi</h3>
+        <div class="items-list">
+            <div class="item-card" *ngFor="let item of orderData.items">
+                <div class="item-main">
+                    <span class="item-qty">{{ item.quantity }}x</span>
+                    <div class="item-info">
+                        <span class="item-name">{{ item.productName }}</span>
+                        <!-- Nếu có Ghi chú -->
+                        <span class="item-note" *ngIf="item.note">Ghi chú: {{ item.note }}</span>
+                    </div>
+                </div>
+                <div class="item-price">
+                    {{ formatPrice(item.amount) }}
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

@@ -44,8 +44,20 @@
       </a>
     </nav>
 
-    <!-- NÚT THU GỌN -->
+    <!-- TÁC VỤ PHỤ -->
     <div class="sidebar-footer">
+      <a class="btn-demo" routerLink="/customer" target="_blank">
+        <mat-icon class="collapse-icon">smartphone</mat-icon>
+        <span class="nav-label">Giao diện Khách</span>
+      </a>
+
+      <!-- ĐĂNG XUẤT -->
+      <button class="btn-logout" (click)="logout()">
+        <mat-icon class="collapse-icon">logout</mat-icon>
+        <span class="nav-label">Đăng xuất</span>
+      </button>
+
+      <!-- THU GỌN -->
       <button class="btn-collapse" (click)="toggleSidebar()">
         <mat-icon class="collapse-icon">arrow_back_ios_new</mat-icon>
         <span class="nav-label">Thu gọn</span>

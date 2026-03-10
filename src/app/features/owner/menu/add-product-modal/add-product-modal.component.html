@@ -1,0 +1,101 @@
+<div class="modal-content">
+    <div class="modal-header">
+        <h2>Thêm Món Mới</h2>
+        <button class="close-btn" (click)="closeModal()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="modal-body">
+
+        <div class="form-row">
+            <div class="form-group flex-2">
+                <label>Tên món ăn <span class="required">*</span></label>
+                <input type="text" formControlName="name" placeholder="Ví dụ: Gà rán giòn"
+                    [class.has-error]="productForm.get('name')?.invalid && productForm.get('name')?.touched">
+                <div class="error-msg" *ngIf="productForm.get('name')?.invalid && productForm.get('name')?.touched">
+                    Tên món không được để trống (tối đa 200 ký tự)
+                </div>
+            </div>
+
+            <div class="form-group flex-1">
+                <label>Danh mục <span class="required">*</span></label>
+                <select formControlName="categoryId"
+                    [class.has-error]="productForm.get('categoryId')?.invalid && productForm.get('categoryId')?.touched">
+                    <option [ngValue]="null" disabled selected>Chọn danh mục</option>
+                    <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.name }}</option>
+                </select>
+                <div class="error-msg"
+                    *ngIf="productForm.get('categoryId')?.invalid && productForm.get('categoryId')?.touched">
+                    Vui lòng chọn danh mục
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group flex-1">
+                <label>Giá bán (VNĐ) <span class="required">*</span></label>
+                <input type="text" placeholder="Ví dụ: 65.000" [value]="displayPrice" (input)="onPriceInput($event)"
+                    [class.has-error]="productForm.get('price')?.invalid && productForm.get('price')?.touched">
+                <div class="error-msg" *ngIf="productForm.get('price')?.invalid && productForm.get('price')?.touched">
+                    Giá bán phải lớn hơn 0
+                </div>
+            </div>
+
+            <div class="form-group checkbox-group flex-1">
+                <label class="custom-checkbox">
+                    <input type="checkbox" formControlName="isBestSeller">
+                    <span class="checkmark"></span>
+                    Đánh dấu Bán chạy (Best Seller)
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Mô tả món ăn</label>
+            <textarea formControlName="description" rows="3"
+                placeholder="Ví dụ: Gà rán giòn rụm bên ngoài, mềm mọng bên trong..."></textarea>
+            <div class="error-msg"
+                *ngIf="productForm.get('description')?.invalid && productForm.get('description')?.touched">
+                Mô tả không được vượt quá 400 ký tự
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Hình ảnh món ăn</label>
+            <div class="image-upload-wrapper">
+                <!-- Khu vực upload khi chưa có ảnh -->
+                <div class="upload-placeholder" *ngIf="!imagePreview" (click)="fileInput.click()">
+                    <mat-icon>cloud_upload</mat-icon>
+                    <span>Nhấn để chọn ảnh</span>
+                    <small>PNG, JPG, JPEG (Tối đa 5MB)</small>
+                </div>
+
+                <!-- Khu vực hiển thị khi đã có ảnh -->
+                <div class="image-preview-container" *ngIf="imagePreview">
+                    <img [src]="imagePreview" alt="Preview" class="preview-img">
+                    <div class="preview-overlay">
+                        <button type="button" class="btn-change-img" (click)="fileInput.click()">
+                            <mat-icon>edit</mat-icon> Thay ảnh
+                        </button>
+                        <button type="button" class="btn-remove-img" (click)="removeImage()">
+                            <mat-icon>delete</mat-icon> Xóa
+                        </button>
+                    </div>
+                </div>
+
+                <input type="file" #fileInput (change)="onFileSelected($event)"
+                    accept="image/png, image/jpeg, image/jpg" style="display: none;">
+            </div>
+        </div>
+
+        <div class="form-footer">
+            <button type="button" class="btn-cancel" (click)="closeModal()" [disabled]="isSubmitting">Hủy</button>
+            <button type="submit" class="btn-save" [disabled]="isSubmitting">
+                <span *ngIf="!isSubmitting">Thêm Món</span>
+                <mat-icon *ngIf="isSubmitting" class="spin-icon">autorenew</mat-icon>
+                <span *ngIf="isSubmitting">Đang lưu...</span>
+            </button>
+        </div>
+    </form>
+</div>

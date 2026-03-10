@@ -1,0 +1,82 @@
+<div class="menu-management">
+    <!-- HEADER -->
+    <div class="page-header">
+        <div class="header-left">
+            <h1 class="page-title">Quản lý Menu</h1>
+            <p class="page-subtitle">Tổng cộng <strong>{{ totalProducts }}</strong> món ăn</p>
+        </div>
+    </div>
+
+    <!-- ACTION ROW: SEARCH & ADD -->
+    <div class="action-row">
+        <!-- SEARCH BAR -->
+        <div class="search-bar-wrapper">
+            <mat-icon class="search-icon">search</mat-icon>
+            <input type="text" class="search-input" placeholder="Tìm kiếm món ăn, danh mục..." [value]="searchKeyword"
+                (input)="onSearchInput($event)">
+            <button class="clear-search" *ngIf="searchKeyword" (click)="clearSearch()">
+                <mat-icon>close</mat-icon>
+            </button>
+        </div>
+
+        <!-- ADD BUTTON -->
+        <button class="btn-add-product" (click)="addProduct()">
+            <mat-icon>add</mat-icon>
+            Thêm món
+        </button>
+    </div>
+
+    <!-- LOADING STATE -->
+    <div class="loading-state" *ngIf="isLoading">
+        <mat-icon class="spin-icon">autorenew</mat-icon>
+        <span>Đang tải danh sách món ăn...</span>
+    </div>
+
+    <!-- ERROR STATE -->
+    <div class="error-state" *ngIf="errorMessage && !isLoading">
+        <mat-icon>error_outline</mat-icon>
+        <span>{{ errorMessage }}</span>
+        <button class="btn-retry" (click)="loadProducts()">Thử lại</button>
+    </div>
+
+    <!-- PRODUCT GROUPS BY CATEGORY -->
+    <div class="categories-container" *ngIf="!isLoading && !errorMessage">
+        <ng-container *ngFor="let group of groupedProducts">
+            <div class="category-section">
+                <div class="category-header">
+                    <h2 class="category-name">{{ group.categoryName }}</h2>
+                    <span class="category-count">{{ group.products.length }} món</span>
+                </div>
+
+                <!-- PRODUCT GRID -->
+                <div class="product-grid">
+                    <div class="product-card" *ngFor="let product of group.products">
+                        <div class="card-image">
+                            <img [src]="product.imageUrl" [alt]="product.name">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="product-name">{{ product.name }}</h3>
+                            <p class="product-desc" *ngIf="product.description">{{ product.description }}</p>
+                            <div class="price-row">
+                                <ng-container
+                                    *ngIf="product.salePrice && product.salePrice < product.price; else noSale">
+                                    <span class="sale-price">{{ formatPrice(product.salePrice) }}</span>
+                                    <span class="original-price">{{ formatPrice(product.price) }}</span>
+                                </ng-container>
+                                <ng-template #noSale>
+                                    <span class="sale-price">{{ formatPrice(product.price) }}</span>
+                                </ng-template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+
+        <!-- EMPTY STATE -->
+        <div class="empty-state" *ngIf="groupedProducts.length === 0">
+            <mat-icon class="empty-icon">restaurant_menu</mat-icon>
+            <p>Chưa có món ăn nào trong hệ thống.</p>
+        </div>
+    </div>
+</div>

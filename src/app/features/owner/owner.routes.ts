@@ -16,6 +16,13 @@ export const ownerRoutes: Routes = [
             ),
     },
     {
+        path: 'menu',
+        loadComponent: () =>
+            import('./menu/menu.component').then(
+                (m) => m.MenuComponent
+            ),
+    },
+    {
         path: '',
         redirectTo: 'dashboard',
         pathMatch: 'full',

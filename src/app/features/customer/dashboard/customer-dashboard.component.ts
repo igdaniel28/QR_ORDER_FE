@@ -28,6 +28,7 @@ export class CustomerDashboardComponent implements OnInit {
     searchResults: any[] | null = null;
     selectedCategoryId: number | null = null;
     isSearching = false;
+    currentKeyword = '';
     currentPromotion: Promotion | null = null;
 
     ngOnInit(): void {
@@ -105,8 +106,26 @@ export class CustomerDashboardComponent implements OnInit {
         });
     }
 
+    onInputChange(event: Event) {
+        const value = (event.target as HTMLInputElement).value;
+        this.currentKeyword = value;
+        if (!this.currentKeyword.trim()) {
+            this.clearSearch();
+        }
+    }
+
+    clearBtnClick() {
+        this.currentKeyword = '';
+        this.clearSearch();
+    }
+
     clearSearch() {
         this.isSearching = false;
         this.searchResults = null;
+        this.selectedCategoryId = null; // Đảm bảo danh mục trở về "Tất cả"
+        // Trì hoãn một chút xíu để DOM render lại các khối Danh mục / BestSeller rồi cuộn lên đầu
+        setTimeout(() => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 10);
     }
 }

@@ -75,6 +75,21 @@
     background-color: #ffffff;
 }
 
+.clear-icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #999;
+    z-index: 2;
+    transition: color 0.2s ease;
+}
+
+.clear-icon:hover {
+    color: #555;
+}
+
 /* ===== PROMOTION (ƯU ĐÃI) ===== */
 .promotion-section {
     padding: 16px 20px 0 20px;

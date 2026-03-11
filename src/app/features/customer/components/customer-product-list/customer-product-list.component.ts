@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges, inject, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, inject, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -6,6 +6,9 @@ import { CartService } from '../../services/cart.service';
 import { environment } from '../../../../../environments/environment';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { CustomerSnackbarComponent } from '../customer-snackbar/customer-snackbar.component';
+import { WebsocketService } from '../../../../core/services/websocket.service';
+import { Subscription } from 'rxjs';
+import { BidiModule } from '@angular/cdk/bidi';
 
 export interface Product {
     id: number;
@@ -27,15 +30,17 @@ export interface ProductGroup {
 @Component({
     selector: 'app-customer-product-list',
     standalone: true,
-    imports: [CommonModule, MatSnackBarModule],
+    imports: [CommonModule, MatSnackBarModule, BidiModule],
     templateUrl: './customer-product-list.component.html',
     styleUrl: './customer-product-list.component.css'
 })
-export class CustomerProductListComponent implements OnInit, OnChanges {
+export class CustomerProductListComponent implements OnInit, OnChanges, OnDestroy {
     private http = inject(HttpClient);
     private router = inject(Router);
     private cartService = inject(CartService);
     private snackBar = inject(MatSnackBar);
+    private websocketService = inject(WebsocketService);
+    private wsSubscriptions: Subscription = new Subscription();
 
     @Input() categoryId: number | null = null;
     @Input() searchResults: Product[] | null = null;
@@ -52,6 +57,26 @@ export class CustomerProductListComponent implements OnInit, OnChanges {
         if (!this.isSearching) {
             this.loadProducts();
         }
+
+        // Lắng nghe WebSocket
+        this.wsSubscriptions.add(
+            this.websocketService.productUpdates$.subscribe(() => {
+                if (!this.isSearching) {
+                     this.loadProducts();
+                }
+            })
+        );
+        this.wsSubscriptions.add(
+            this.websocketService.categoryUpdates$.subscribe(() => {
+                if (!this.isSearching) {
+                     this.loadProducts();
+                }
+            })
+        );
+    }
+
+    ngOnDestroy() {
+        this.wsSubscriptions.unsubscribe();
     }
 
     ngOnChanges(changes: SimpleChanges) {

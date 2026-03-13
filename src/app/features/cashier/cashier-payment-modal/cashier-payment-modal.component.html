@@ -1,0 +1,78 @@
+<div class="payment-modal-container">
+    <div class="modal-header">
+        <h2 class="modal-title">Thanh toán Bàn: <span class="highlight">{{ data.tableName }}</span></h2>
+        <button class="btn-close" (click)="closeModal()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+
+    <!-- Đang tải -->
+    <div class="loading-state" *ngIf="isLoadingActiveOrder">
+        <mat-icon class="spin">refresh</mat-icon>
+        <p>Đang lấy thông tin hóa đơn...</p>
+    </div>
+
+    <div class="modal-body" *ngIf="!isLoadingActiveOrder && orderId">
+        <!-- Vùng hiển thị số tiền -->
+        <div class="amount-card">
+            <span class="amount-label">Tổng cộng:</span>
+            <span class="amount-value">{{ formatPrice(totalPrice) }}</span>
+        </div>
+
+        <!-- 2 Nút chọn Tab -->
+        <div class="payment-tabs">
+            <button class="tab-btn" 
+                    [class.active]="paymentMethod === 'CASH'"
+                    (click)="selectMethod('CASH')">
+                <mat-icon>payments</mat-icon> Tiền mặt
+            </button>
+            <button class="tab-btn" 
+                    [class.active]="paymentMethod === 'TRANSFER'"
+                    (click)="selectMethod('TRANSFER')">
+                <mat-icon>qr_code_2</mat-icon> Chuyển khoản
+            </button>
+        </div>
+
+        <!-- Khung Tab Tiền mặt -->
+        <div class="tab-content" *ngIf="paymentMethod === 'CASH'">
+            <div class="cash-instructions">
+                <mat-icon>local_atm</mat-icon>
+                <p>Vui lòng thu tiền mặt từ khách hàng.</p>
+                <p>Sau khi nhận đủ tiền, hãy bấm <strong>Xác nhận</strong> bên dưới.</p>
+            </div>
+            <button class="btn-confirm-primary" 
+                    [disabled]="isProcessingPayment"
+                    (click)="confirmCashPayment()">
+                {{ isProcessingPayment ? 'Đang xử lý...' : 'Xác nhận thu ' + formatPrice(totalPrice) }}
+            </button>
+        </div>
+
+        <!-- Khung Tab Quét QR -->
+        <div class="tab-content qr-content" *ngIf="paymentMethod === 'TRANSFER'">
+            <div class="qr-loading" *ngIf="isProcessingPayment && !qrUrl">
+                <mat-icon class="spin">sync</mat-icon>
+                <p>Đang tạo mã QR PayOS...</p>
+            </div>
+            
+            <div class="qr-wrapper" [class.hidden]="!qrUrl">
+                <p class="qr-hint">Mời khách hàng quét mã VietQR</p>
+                
+                <div class="payos-instruction">
+                    <mat-icon class="payos-icon">open_in_new</mat-icon>
+                    <p>Hệ thống đã tạo trang thanh toán Web của PayOS.</p>
+                </div>
+                
+                <a [href]="qrUrl" target="_blank" class="btn-open-payos">
+                    Mở trang Thanh Toán PayOS (Tab mới)
+                </a>
+
+                <p class="qr-banking-hint">
+                    Hỗ trợ quét qua ứng dụng ngân hàng và ví điện tử
+                </p>
+                <p class="qr-auto-close"><mat-icon>info</mat-icon> Nếu khách đã thanh toán, hãy tải lại trang.</p>
+                
+                <button class="btn-close-secondary" (click)="closeModal()">Hoàn tất</button>
+            </div>
+        </div>
+    </div>
+</div>

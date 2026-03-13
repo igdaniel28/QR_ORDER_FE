@@ -1,0 +1,6 @@
+<div class="custom-snackbar-content" [ngClass]="data.cssClass">
+  <mat-icon *ngIf="data.cssClass === 'success'">check_circle</mat-icon>
+  <mat-icon *ngIf="data.cssClass === 'error'">error</mat-icon>
+  <mat-icon *ngIf="data.cssClass === 'warning'">warning</mat-icon>
+  <span class="message-text">{{ data.message }}</span>
+</div>

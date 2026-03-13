@@ -1,0 +1,293 @@
+.payment-modal-container {
+    padding: 24px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background-color: #fff;
+    border-radius: 12px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 16px;
+}
+
+.modal-title {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.highlight {
+    color: #DB5441;
+    font-weight: 700;
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.btn-close:hover {
+    background-color: #f1f1f1;
+    color: #333;
+}
+
+/* Loading */
+.loading-state, .qr-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0;
+    color: #666;
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+    font-size: 36px;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 12px;
+    color: #DB5441;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* Amount Card */
+.amount-card {
+    background-color: #F8F9FB;
+    border-radius: 8px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    border: 1px solid #EBEBEB;
+}
+
+.amount-label {
+    font-size: 1rem;
+    color: #555;
+    font-weight: 500;
+}
+
+.amount-value {
+    font-size: 1.5rem;
+    color: #DB5441;
+    font-weight: 800;
+}
+
+/* Payment Tabs */
+.payment-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.tab-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px;
+    border: 1px solid #ddd;
+    background-color: #fff;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+    background-color: #f8f9fa;
+    border-color: #ccc;
+}
+
+.tab-btn.active {
+    background-color: #FFF7E8;
+    border-color: #DB5441;
+    color: #DB5441;
+}
+
+/* Tab Content */
+.tab-content {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cash Instructions */
+.cash-instructions {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+.cash-instructions mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: #C67041;
+    margin-bottom: 12px;
+}
+
+.cash-instructions p {
+    margin: 4px 0;
+}
+
+.btn-confirm-primary {
+    width: 100%;
+    padding: 16px;
+    background-color: #DB5441;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-confirm-primary:hover:not([disabled]) {
+    background-color: #c04232;
+}
+
+.btn-confirm-primary[disabled] {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* PayOS Tab */
+.qr-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.qr-wrapper.hidden {
+    display: none;
+}
+
+.qr-hint {
+    font-size: 1.1rem;
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.payos-instruction {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    color: #555;
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px dashed #ccc;
+}
+
+.payos-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+    color: #4CAF50;
+}
+
+.payos-instruction p {
+    margin: 0;
+    font-weight: 500;
+}
+
+.btn-open-payos {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #1890ff 0%, #0050b3 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(24, 144, 255, 0.2);
+}
+
+.btn-open-payos:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(24, 144, 255, 0.3);
+    color: #fff;
+}
+
+.qr-banking-hint {
+    margin-top: 24px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.qr-auto-close {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #155724;
+    background-color: #d4edda;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.qr-auto-close mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.btn-close-secondary {
+    margin-top: 24px;
+    width: 100%;
+    padding: 14px;
+    background-color: #f1f1f1;
+    color: #333;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-close-secondary:hover {
+    background-color: #e2e2e2;
+}

@@ -2,15 +2,15 @@ import { Routes } from '@angular/router';
 
 export const cashierRoutes: Routes = [
     {
-        path: 'dashboard',
+        path: 'tables',
         loadComponent: () =>
-            import('./dashboard/cashier-dashboard.component').then(
-                (m) => m.CashierDashboardComponent
+            import('./cashier-table-grid/cashier-table-grid.component').then(
+                (m) => m.CashierTableGridComponent
             ),
     },
     {
         path: '',
-        redirectTo: 'dashboard',
+        redirectTo: 'tables',
         pathMatch: 'full',
     },
 ];

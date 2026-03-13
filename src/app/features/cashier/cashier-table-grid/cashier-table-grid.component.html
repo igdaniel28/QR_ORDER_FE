@@ -1,0 +1,54 @@
+<div class="cashier-grid-container">
+    <div class="header-section">
+        <div class="title-group">
+            <mat-icon class="title-icon">point_of_sale</mat-icon>
+            <div class="title-text">
+                <h2>Quản lý Bàn & Thanh Toán</h2>
+                <p>Nhấn vào Bàn đang có khách để tiến hành thanh toán</p>
+            </div>
+        </div>
+        <div class="stats-group" *ngIf="!isLoading">
+            <div class="stat-badge total">Tổng số: {{tables.length}}</div>
+        </div>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-state" *ngIf="isLoading && tables.length === 0">
+        <mat-icon class="spin">refresh</mat-icon>
+        <p>Đang tải dữ liệu bàn...</p>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="!isLoading && tables.length === 0">
+        <mat-icon>table_restaurant</mat-icon>
+        <p>Chưa có bàn nào trong hệ thống.</p>
+    </div>
+
+    <!-- Table Grid -->
+    <div class="tables-grid" *ngIf="tables.length > 0">
+        <div class="table-card" *ngFor="let table of tables" 
+             [ngClass]="table.status | lowercase"
+             [class.clickable]="table.status !== 'AVAILABLE'"
+             (click)="onTableClick(table)">
+            
+            <div class="card-top">
+                <span class="table-name">{{ table.name }}</span>
+            </div>
+            
+            <div class="card-mid">
+                <mat-icon class="status-icon">
+                    {{ table.status === 'AVAILABLE' ? 'event_seat' : 'groups' }}
+                </mat-icon>
+                <span class="status-text">
+                    {{ table.status === 'AVAILABLE' ? 'Đang trống' : (table.status === 'RESERVED' ? 'Đã đặt' : 'Đang có khách') }}
+                </span>
+            </div>
+
+            <div class="card-action" *ngIf="table.status !== 'AVAILABLE'">
+                <button class="btn-pay">
+                    <mat-icon>payments</mat-icon> Thanh toán
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

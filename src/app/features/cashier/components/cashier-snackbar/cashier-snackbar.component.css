@@ -1,0 +1,48 @@
+.custom-snackbar-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-radius: 8px; /* Bo góc nhẹ 8px cho thông báo nhìn hiện đại và gọn gàng */
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Hiệu ứng đổ bóng nổi bật */
+  margin: 0;
+  
+  /* Reset lại một số thông số có thể bị ghi đè bởi global styles */
+  min-width: 280px;
+  box-sizing: border-box;
+}
+
+/* Kiểu thành công (Xanh lá) */
+.custom-snackbar-content.success {
+  background-color: #4CAF50;
+}
+
+/* Kiểu báo lỗi (Đỏ) */
+.custom-snackbar-content.error {
+  background-color: #F44336;
+}
+
+/* Kiểu cảnh báo (Vàng/Cam) */
+.custom-snackbar-content.warning {
+  background-color: #FF9800;
+}
+
+.custom-snackbar-content mat-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.message-text {
+  flex: 1;
+  text-align: left;
+}

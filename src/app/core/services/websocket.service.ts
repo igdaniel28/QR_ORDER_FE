@@ -11,9 +11,11 @@ export class WebsocketService implements OnDestroy {
   private rxStomp!: Client;
   private productUpdates: Subject<any> = new Subject<any>();
   private categoryUpdates: Subject<any> = new Subject<any>();
+  private orderUpdates: Subject<any> = new Subject<any>();
 
   public productUpdates$: Observable<any> = this.productUpdates.asObservable();
   public categoryUpdates$: Observable<any> = this.categoryUpdates.asObservable();
+  public orderUpdates$: Observable<any> = this.orderUpdates.asObservable();
 
   constructor() {
     this.connect();
@@ -47,6 +49,12 @@ export class WebsocketService implements OnDestroy {
           console.log('[WebSocket] Nhận bản tin thay đổi Category:', message.body);
           this.categoryUpdates.next(message.body);
         });
+
+        // Đăng ký nhận thông báo khi có Đơn hàng mới (dùng cho Thu ngân)
+        this.rxStomp.subscribe('/topic/orders', (message: Message) => {
+          console.log('[WebSocket] Nhận bản tin thay đổi Order:', message.body);
+          this.orderUpdates.next(message.body);
+        });
       },
       onStompError: (frame) => {
         console.error('[WebSocket] Lỗi STOMP: ' + frame.headers['message']);
@@ -66,5 +74,6 @@ export class WebsocketService implements OnDestroy {
     }
     this.productUpdates.complete();
     this.categoryUpdates.complete();
+    this.orderUpdates.complete();
   }
 }

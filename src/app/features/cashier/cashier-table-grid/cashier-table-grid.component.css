@@ -1,0 +1,202 @@
+.cashier-grid-container {
+    padding: 0;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+/* HEADER */
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    background-color: #fff;
+    padding: 20px 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.title-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.title-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+    color: #DB5441;
+}
+
+.title-text h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #111;
+    font-weight: 700;
+}
+
+.title-text p {
+    margin: 4px 0 0 0;
+    font-size: 0.95rem;
+    color: #666;
+}
+
+.stat-badge {
+    padding: 8px 16px;
+    background-color: #f8f9fa;
+    border-radius: 20px;
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+    border: 1px solid #e9ecef;
+}
+
+/* TABLES GRID */
+.tables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.table-card {
+    background-color: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    min-height: 160px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Trạng thái Bàn Trống */
+.table-card.available {
+    border-color: #e9ecef;
+    opacity: 0.8;
+}
+
+.table-card.available .card-top .table-name {
+    color: #555;
+}
+
+.table-card.available .status-icon,
+.table-card.available .status-text {
+    color: #888;
+}
+
+/* Trạng thái Có Khách (Chờ Thanh Toán) */
+.table-card.occupied {
+    background: linear-gradient(135deg, #fff 0%, #fff8f6 100%);
+    border-color: #f8d7da;
+    box-shadow: 0 6px 16px rgba(219, 84, 65, 0.1);
+}
+
+.table-card.occupied.clickable {
+    cursor: pointer;
+}
+
+.table-card.occupied.clickable:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(219, 84, 65, 0.15);
+    border-color: #DB5441;
+}
+
+.table-card.occupied .card-top .table-name {
+    color: #DB5441;
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.table-card.occupied .status-icon,
+.table-card.occupied .status-text {
+    color: #C67041;
+}
+
+/* Cấu trúc item Card */
+.card-top {
+    margin-bottom: 12px;
+}
+
+.table-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.card-mid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 16px;
+}
+
+.status-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+}
+
+.status-text {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Nút thanh toán */
+.card-action {
+    width: 100%;
+}
+
+.btn-pay {
+    width: 100%;
+    padding: 10px 0;
+    border: none;
+    background-color: #DB5441;
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-pay:hover {
+    background-color: #c04232;
+}
+
+/* Các trạng thái Loading / Empty */
+.loading-state, .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 0;
+    color: #666;
+}
+
+.loading-state mat-icon, .empty-state mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    color: #ccc;
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}

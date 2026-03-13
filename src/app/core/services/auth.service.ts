@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 interface LoginResponse {
     accessToken: string;
@@ -14,7 +15,7 @@ export class AuthService {
     private http = inject(HttpClient);
     private tokenKey = 'auth_token';
     private roleKey = 'user_role';
-    private apiUrl = 'http://localhost:8386/api';
+    private apiUrl = `${environment.apiUrl}/api`;
 
     login(userName: string, password: string): Observable<LoginResponse> {
         return this.http.post<LoginResponse>(`${this.apiUrl}/auth/login`, { userName, password }).pipe(

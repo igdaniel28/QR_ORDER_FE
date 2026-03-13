@@ -1,4 +1,4 @@
-﻿/* You can add global styles to this file, and also import other style files */
+/* You can add global styles to this file, and also import other style files */
 @import "@angular/material/prebuilt-themes/indigo-pink.css";
 
 * {
@@ -99,4 +99,23 @@ body {
 .custom-error-snackbar .mdc-snackbar__label {
     padding: 0 !important;
     color: #ffffff !important;
+}
+
+/* ===== CUSTOM SNACKBAR CHO THU NGÂN ===== */
+.cashier-custom-snackbar {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 10px 0 0 0 !important; /* Đẩy xuống 10px */
+}
+
+.cashier-custom-snackbar .mdc-snackbar__surface {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+}
+
+.cashier-custom-snackbar .mdc-snackbar__label {
+    padding: 0 !important;
 }

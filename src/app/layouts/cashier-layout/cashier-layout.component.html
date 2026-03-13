@@ -1,21 +1,45 @@
 <div class="layout-container">
-    <aside class="sidebar">
-        <div class="sidebar-header">
-            <h2>💰 Cashier Panel</h2>
-        </div>
-        <nav class="sidebar-nav">
-            <a routerLink="/cashier/dashboard" routerLinkActive="active">
-                <span class="nav-icon">📊</span>
-                <span>Dashboard</span>
-            </a>
-        </nav>
-    </aside>
-    <main class="main-content">
-        <header class="top-header">
-            <h1>Thu Ngân</h1>
-        </header>
-        <div class="content-area">
-            <router-outlet></router-outlet>
-        </div>
-    </main>
+  <!-- START SIDEBAR -->
+  <aside class="sidebar" [ngClass]="{'collapsed': isSidebarCollapsed}">
+    <div class="sidebar-header">
+      <img src="https://pub-ac9c33bcedf44c9ab398436e6d5a4089.r2.dev/upload/logoVibeFoodie.png" alt="Vibe Foodie Logo"
+        class="logo-img">
+    </div>
+
+    <nav class="sidebar-nav">
+      <!-- 1. Quản lý Bàn / Thanh toán -->
+      <a routerLink="/cashier/tables" routerLinkActive="active" class="nav-item">
+        <mat-icon class="nav-icon">point_of_sale</mat-icon>
+        <span class="nav-label">Thanh toán</span>
+      </a>
+    </nav>
+
+    <!-- TÁC VỤ PHỤ -->
+    <div class="sidebar-footer">
+      <div class="role-badge">
+         <mat-icon class="collapse-icon">person</mat-icon>
+         <span class="nav-label" style="font-weight: 500; font-size: 14px;">Thu ngân</span>
+      </div>
+
+      <!-- ĐĂNG XUẤT -->
+      <button class="btn-logout" (click)="logout()">
+        <mat-icon class="collapse-icon">logout</mat-icon>
+        <span class="nav-label">Đăng xuất</span>
+      </button>
+
+      <!-- THU GỌN -->
+      <button class="btn-collapse" (click)="toggleSidebar()">
+        <mat-icon class="collapse-icon">arrow_back_ios_new</mat-icon>
+        <span class="nav-label">Thu gọn</span>
+      </button>
+    </div>
+  </aside>
+  <!-- END SIDEBAR -->
+
+  <!-- START MAIN CONTENT -->
+  <main class="main-content">
+    <div class="content-area">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
 </div>

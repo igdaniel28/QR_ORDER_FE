@@ -8,16 +8,19 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     const router = inject(Router);
     const token = authService.getToken();
 
+    const headers: { [name: string]: string | string[] } = {
+        'ngrok-skip-browser-warning': '69420'
+    };
+
     // Khách hàng không dùng JWT Token (họ dùng tableId). 
     // Tránh việc Owner đang đăng nhập mà nhảy sang trang Khách bị dính Token Auth dẫn đến lỗi 401.
     if (token && !router.url.includes('/customer')) {
-        const clonedReq = req.clone({
-            setHeaders: {
-                Authorization: `Bearer ${token}`
-            }
-        });
-        return next(clonedReq);
+        headers['Authorization'] = `Bearer ${token}`;
     }
 
-    return next(req);
+    const clonedReq = req.clone({
+        setHeaders: headers
+    });
+
+    return next(clonedReq);
 };

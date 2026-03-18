@@ -29,6 +29,8 @@ export const routes: Routes = [
     {
         path: 'cashier',
         component: CashierLayoutComponent,
+        canActivate: [authGuard],
+        data: { role: ['CASHIER', 'OWNER'] },
         children: [
             {
                 path: '',

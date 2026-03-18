@@ -21,7 +21,9 @@ export class AuthService {
         return this.http.post<LoginResponse>(`${this.apiUrl}/auth/login`, { userName, password }).pipe(
             tap(response => {
                 this.setToken(response.accessToken);
-                this.setRole('OWNER');
+                // Cố gắng tự động lấy role từ Backend trả về, nếu không có fallback về OWNER
+                const userRole = response['role'] || (response['roles'] && response['roles'][0]) || 'OWNER';
+                this.setRole(userRole.toUpperCase()); // Đảm bảo luôn viết hoa như OWNER, CASHIER
             })
         );
     }

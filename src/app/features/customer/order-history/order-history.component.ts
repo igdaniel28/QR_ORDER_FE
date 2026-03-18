@@ -1,10 +1,11 @@
-import { Component, OnInit, OnDestroy, inject, PLATFORM_ID } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, PLATFORM_ID, NgZone } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { OrderService, ActiveOrderResponse, OrderItem } from '../services/order.service';
-import { Subscription, interval } from 'rxjs';
+import { Subscription } from 'rxjs';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { WebsocketService } from '../../../core/services/websocket.service';
 
 @Component({
     selector: 'app-order-history',
@@ -18,10 +19,12 @@ export class OrderHistoryComponent implements OnInit, OnDestroy {
     private router = inject(Router);
     private snackBar = inject(MatSnackBar);
     private platformId = inject(PLATFORM_ID);
+    private wsService = inject(WebsocketService);
+    private ngZone = inject(NgZone);
 
     orderData: ActiveOrderResponse['data'] = null;
     isLoading = true;
-    private pollingSub?: Subscription;
+    private wsSub?: Subscription;
 
     ngOnInit(): void {
         // Guard: chỉ chạy trên Browser, tránh crash khi SSR
@@ -39,9 +42,25 @@ export class OrderHistoryComponent implements OnInit, OnDestroy {
         // Gọi ngay lần đầu
         this.fetchActiveOrder(tableId);
 
-        // Thiết lập Polling tự động làm mới mỗi 15 giây
-        this.pollingSub = interval(15000).subscribe(() => {
-            this.fetchActiveOrder(tableId, true);
+        this.wsSub = this.wsService.orderUpdates$.subscribe((msg: any) => {
+            this.ngZone.run(() => {
+                try {
+                    const data = typeof msg === 'string' ? JSON.parse(msg) : msg;
+                    // Nếu phân biệt được tableId từ WebSocket thì chỉ cập nhật khi trùng bàn
+                    if (data && (data.tableId !== undefined || data.table?.id !== undefined)) {
+                        const wsTableId = data.tableId || data.table?.id;
+                        if (wsTableId === tableId) {
+                            this.fetchActiveOrder(tableId, true);
+                        }
+                    } else {
+                        // Nếu không có tableId rõ ràng, fetch lại để đảm bảo đồng bộ
+                        this.fetchActiveOrder(tableId, true);
+                    }
+                } catch (e) {
+                    // Lỗi parse JSON, fetch lại để an toàn
+                    this.fetchActiveOrder(tableId, true);
+                }
+            });
         });
     }
 
@@ -61,6 +80,10 @@ export class OrderHistoryComponent implements OnInit, OnDestroy {
                 this.isLoading = false;
                 if (err.status === 404) {
                     // Bàn trống hoặc đã thanh toán xong → hiển thị trạng thái "chưa có đơn"
+                    // Nếu trước đó đang có đơn mà giờ thành 404 -> Vừa thanh toán xong
+                    if (this.orderData !== null) {
+                        this.snackBar.open('Đơn hàng của bàn bạn đã được thanh toán. Cảm ơn quý khách!', 'Đóng', { duration: 5000 });
+                    }
                     this.orderData = null;
                 } else {
                     console.error('Lỗi lấy lịch sử:', err);
@@ -84,8 +107,8 @@ export class OrderHistoryComponent implements OnInit, OnDestroy {
     }
 
     ngOnDestroy(): void {
-        if (this.pollingSub) {
-            this.pollingSub.unsubscribe();
+        if (this.wsSub) {
+            this.wsSub.unsubscribe();
         }
     }
 }

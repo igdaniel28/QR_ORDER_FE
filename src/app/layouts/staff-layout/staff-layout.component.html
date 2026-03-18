@@ -1,21 +1,22 @@
-<div class="layout-container">
-    <aside class="sidebar">
-        <div class="sidebar-header">
-            <h2>🧑‍💼 Staff Panel</h2>
+<div class="mobile-layout-container">
+    <header class="mobile-header">
+        <div class="logo-text">
+            <span class="vibe">Vibe</span><span class="foodie">Foodie</span>
         </div>
-        <nav class="sidebar-nav">
-            <a routerLink="/staff/dashboard" routerLinkActive="active">
-                <span class="nav-icon">📊</span>
-                <span>Dashboard</span>
-            </a>
-        </nav>
-    </aside>
-    <main class="main-content">
-        <header class="top-header">
-            <h1>Nhân Viên</h1>
-        </header>
-        <div class="content-area">
-            <router-outlet></router-outlet>
+        <div class="user-info" [matMenuTriggerFor]="userMenu" style="cursor: pointer;">
+            <span class="user-name">{{ fullName }}</span>
+            <mat-icon class="user-icon">account_circle</mat-icon>
         </div>
+
+        <mat-menu #userMenu="matMenu" xPosition="before">
+            <button mat-menu-item (click)="logout()">
+                <mat-icon style="color: #EB5A3C;">exit_to_app</mat-icon>
+                <span style="color: #EB5A3C; font-weight: 500;">Đăng xuất</span>
+            </button>
+        </mat-menu>
+    </header>
+
+    <main class="mobile-content">
+        <router-outlet></router-outlet>
     </main>
 </div>

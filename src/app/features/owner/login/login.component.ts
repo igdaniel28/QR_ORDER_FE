@@ -48,7 +48,14 @@ export class LoginComponent {
       this.authService.login(userName, password).subscribe({
         next: () => {
           this.isLoading = false;
-          this.router.navigate(['/owner/dashboard']);
+          const role = this.authService.getRole();
+          if (role === 'SERVER') {
+              this.router.navigate(['/staff/dashboard']);
+          } else if (role === 'CASHIER') {
+              this.router.navigate(['/cashier/dashboard']);
+          } else {
+              this.router.navigate(['/owner/dashboard']);
+          }
         },
         error: (err) => {
           this.isLoading = false;

@@ -7,7 +7,7 @@ import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
     {
-        path: 'owner/login',
+        path: 'login',
         loadComponent: () =>
             import('./features/owner/login/login.component').then(
                 (m) => m.LoginComponent
@@ -44,6 +44,8 @@ export const routes: Routes = [
     {
         path: 'staff',
         component: StaffLayoutComponent,
+        canActivate: [authGuard],
+        data: { role: 'SERVER' },
         children: [
             {
                 path: '',

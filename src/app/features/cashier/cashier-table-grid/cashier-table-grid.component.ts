@@ -63,11 +63,10 @@ export class CashierTableGridComponent implements OnInit, OnDestroy {
     loadTables(isPolling = false) {
         if (!isPolling) this.isLoading = true;
 
-        // Fetch tối đa 100 bàn một lúc cho trang cashier
-        this.http.get<any>(`${environment.apiUrl}/api/tables?page=0&size=100`).subscribe({
+        this.http.get<any>(`${environment.apiUrl}/api/tables`).subscribe({
             next: (res) => {
-                if (res?.data?.items) {
-                    this.tables = res.data.items;
+                if (res?.data) {
+                    this.tables = res.data;
                 }
                 this.isLoading = false;
             },

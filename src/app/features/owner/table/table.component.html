@@ -45,7 +45,7 @@
             <tbody>
                 <ng-container *ngIf="tables && tables.length > 0; else noData">
                     <tr *ngFor="let table of tables; let i = index">
-                        <td class="col-stt">{{ (currentPage * pageSize) + i + 1 }}</td>
+                        <td class="col-stt">{{ i + 1 }}</td>
                         <td class="col-name">
                             <div class="table-name-group">
                                 <span class="primary-name">{{ table.name }}</span>
@@ -84,32 +84,10 @@
                 </ng-container>
                 <ng-template #noData>
                     <tr>
-                        <td colspan="5" class="no-data-cell">Không có dữ liệu bàn nào (Trang {{ currentPage + 1 }})</td>
+                        <td colspan="5" class="no-data-cell">Không có dữ liệu bàn nào</td>
                     </tr>
                 </ng-template>
             </tbody>
         </table>
-
-        <!-- Phân trang -->
-        <div class="pagination-wrapper" *ngIf="totalElements > 0">
-            <div class="pagination-info">
-                Hiển thị {{ (currentPage * pageSize) + 1 }}-{{ Math.min((currentPage + 1) * pageSize, totalElements) }}
-                trong số {{ totalElements }} bàn
-            </div>
-
-            <div class="pagination-controls">
-                <button class="page-nav-btn" [disabled]="currentPage === 0"
-                    (click)="changePage(currentPage - 1)">Trước</button>
-
-                <ng-container *ngFor="let p of [].constructor(totalPages); let idx = index">
-                    <button class="page-num-btn" [class.active]="currentPage === idx" (click)="changePage(idx)">
-                        {{ idx + 1 }}
-                    </button>
-                </ng-container>
-
-                <button class="page-nav-btn" [disabled]="currentPage >= totalPages - 1"
-                    (click)="changePage(currentPage + 1)">Sau</button>
-            </div>
-        </div>
     </div>
 </div>

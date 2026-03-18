@@ -1,4 +1,67 @@
-<div class="dashboard">
-    <h2>Staff Dashboard</h2>
-    <p>Chào mừng đến trang nhân viên.</p>
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h2 class="title">Sơ đồ bàn</h2>
+    </div>
+
+    <!-- Thanh Tabs -->
+    <div class="tabs-container">
+        <div class="tab-item" [class.active]="selectedTab === 'ALL'" (click)="selectTab('ALL')">
+            <span class="tab-text">Tất cả ({{tables.length}})</span>
+        </div>
+        <div class="tab-item" [class.active]="selectedTab === 'OCCUPIED'" (click)="selectTab('OCCUPIED')">
+            <span class="tab-text">Có khách ({{occupiedTables.length}})</span>
+        </div>
+        <div class="tab-item" [class.active]="selectedTab === 'AVAILABLE'" (click)="selectTab('AVAILABLE')">
+            <span class="tab-text">Trống ({{emptyTables.length}})</span>
+        </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="table-grid" *ngIf="!isLoading">
+        <div class="table-card" *ngFor="let table of displayedTables" 
+             [ngClass]="{'occupied': table.status === 'OCCUPIED', 'empty': table.status === 'AVAILABLE'}">
+            
+            <div class="card-header">
+                <h3 class="table-name">{{ table.name }}</h3>
+                <span class="status-badge" [ngClass]="table.status === 'AVAILABLE' ? 'badge-empty' : 'badge-occupied'">
+                    {{ table.status === 'AVAILABLE' ? 'TRỐNG' : 'CÓ KHÁCH' }}
+                </span>
+            </div>
+
+            <!-- Khu vực hình ảnh/Icon -->
+            <div class="card-image-area">
+                <ng-container *ngIf="table.status === 'OCCUPIED'">
+                    <div class="icon-wrapper occupied-icon">
+                        <mat-icon class="large-icon">groups</mat-icon>
+                        <p class="icon-label">Đang phục vụ</p>
+                    </div>
+                    <!-- Mockup có time over picture, có thể để static -->
+                    <div class="time-overlay"><mat-icon class="time-icon">schedule</mat-icon> 45p</div>
+                </ng-container>
+                
+                <ng-container *ngIf="table.status === 'AVAILABLE'">
+                    <div class="icon-wrapper empty-icon">
+                        <mat-icon class="large-icon">table_restaurant</mat-icon>
+                    </div>
+                </ng-container>
+            </div>
+
+            <!-- Hành động -->
+            <div class="card-footer">
+                <button class="btn-action" *ngIf="table.status === 'OCCUPIED'">
+                    <mat-icon>receipt_long</mat-icon>
+                    Xem chi tiết order
+                </button>
+                <div class="empty-status-text" *ngIf="table.status === 'AVAILABLE'">
+                    Sẵn sàng phục vụ
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-state" *ngIf="isLoading">
+        <p>Đang tải danh sách bàn...</p>
+    </div>
 </div>

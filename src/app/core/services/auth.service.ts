@@ -15,15 +15,22 @@ export class AuthService {
     private http = inject(HttpClient);
     private tokenKey = 'auth_token';
     private roleKey = 'user_role';
+    private nameKey = 'user_full_name';
     private apiUrl = `${environment.apiUrl}/api`;
 
     login(userName: string, password: string): Observable<LoginResponse> {
         return this.http.post<LoginResponse>(`${this.apiUrl}/auth/login`, { userName, password }).pipe(
             tap(response => {
+                console.log('[DEBUG] Login response từ backend:', response); // DEBUG
                 this.setToken(response.accessToken);
                 // Cố gắng tự động lấy role từ Backend trả về, nếu không có fallback về OWNER
                 const userRole = response['role'] || (response['roles'] && response['roles'][0]) || 'OWNER';
+                console.log('[DEBUG] Role sau khi xử lý:', userRole); // DEBUG
                 this.setRole(userRole.toUpperCase()); // Đảm bảo luôn viết hoa như OWNER, CASHIER
+                
+                // Lưu fullName từ API
+                const fullName = response['fullName'] || response['username'] || 'Nhân Viên';
+                this.setFullName(fullName);
             })
         );
     }
@@ -48,6 +55,15 @@ export class AuthService {
 
     isLoggedIn(): boolean {
         return !!this.getToken();
+    }
+
+    getFullName(): string {
+        if (typeof localStorage === 'undefined') return '';
+        return localStorage.getItem(this.nameKey) || 'Nhân Viên';
+    }
+
+    setFullName(name: string): void {
+        localStorage.setItem(this.nameKey, name);
     }
 
     hasRole(role: string): boolean {

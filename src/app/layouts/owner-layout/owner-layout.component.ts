@@ -23,6 +23,6 @@ export class OwnerLayoutComponent {
 
     logout() {
         this.authService.logout();
-        this.router.navigate(['/owner/login']);
+        this.router.navigate(['/login']);
     }
 }

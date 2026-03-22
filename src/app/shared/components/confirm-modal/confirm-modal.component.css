@@ -1,0 +1,47 @@
+.confirm-dialog {
+  padding: 16px 24px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.dialog-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.close-btn {
+  color: #888;
+}
+
+mat-dialog-content p {
+  font-size: 1rem;
+  color: #4a4a4a;
+  margin-bottom: 24px;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.btn-cancel {
+  font-weight: 500;
+  color: #666;
+}
+
+.btn-confirm {
+  background-color: #d32f2f;
+  color: white;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 0 16px;
+}

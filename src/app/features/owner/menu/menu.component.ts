@@ -5,6 +5,7 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
 import { AddProductModalComponent } from './add-product-modal/add-product-modal.component';
+import { ConfirmModalComponent } from '../../../shared/components/confirm-modal/confirm-modal.component';
 
 interface Product {
     id: number;
@@ -102,6 +103,37 @@ export class MenuComponent implements OnInit {
                 // Tải lại danh sách món ăn
                 this.loadProducts();
                 // TODO: Có thể hiện thêm Snackbar Toast báo "Thêm thành công" ở đây
+            }
+        });
+    }
+
+    deleteProduct(product: Product, event: Event) {
+        if (event) {
+            event.stopPropagation();
+        }
+
+        const dialogRef = this.dialog.open(ConfirmModalComponent, {
+            width: '400px',
+            data: {
+                title: 'Xóa món ăn',
+                message: `Bạn có chắc chắn muốn xóa món "${product.name}" không? Hành động này không thể hoàn tác.`,
+                confirmText: 'Xóa món',
+                cancelText: 'Hủy'
+            }
+        });
+
+        dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                const url = `${environment.apiUrl}/api/products/${product.id}`;
+                this.http.delete(url).subscribe({
+                    next: () => {
+                        this.loadProducts();
+                    },
+                    error: (err) => {
+                        console.error('Lỗi khi xóa món:', err);
+                        alert(`Lỗi khi xóa món: ${err.message || 'Vui lòng thử lại sau.'}`);
+                    }
+                });
             }
         });
     }

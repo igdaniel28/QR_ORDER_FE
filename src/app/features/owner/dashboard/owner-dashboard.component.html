@@ -1,4 +1,67 @@
 <div class="dashboard">
-    <h2>Owner Dashboard</h2>
-    <p>Chào mừng đến trang quản lý của Owner.</p>
+
+  <!-- ===== ROW 1: STAT CARDS ===== -->
+  <div class="stats-row">
+
+    <!-- Card Tổng doanh thu -->
+    <div class="stat-card revenue-card">
+      <div class="card-header">
+        <span class="card-label">Tổng doanh thu</span>
+      </div>
+      <div class="card-value revenue-value">
+        {{ isLoading ? '...' : formatCurrency(totalRevenue) }}
+      </div>
+      <div class="card-sub positive">
+        <span class="dot-icon">↑</span>
+        {{ totalOrders }} đơn đã thanh toán
+      </div>
+    </div>
+
+    <!-- Card Số lượng đơn hàng -->
+    <div class="stat-card">
+      <div class="card-header">
+        <span class="card-label">Số lượng đơn hàng</span>
+      </div>
+      <div class="card-value">
+        {{ isLoading ? '...' : totalOrders.toLocaleString('vi-VN') }}
+      </div>
+      <div class="card-sub positive">
+        <span class="dot-icon">↑</span>
+        Dựa trên đơn PAID
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== ROW 2: CHART ===== -->
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <h3 class="chart-title">Phân tích doanh thu</h3>
+        <p class="chart-sub">{{ chartTitle }}</p>
+      </div>
+      <div class="chart-controls">
+        <button class="btn-current" [class.active]="isCurrent" (click)="resetToCurrent()">Hiện tại</button>
+        
+        <input *ngIf="currentMode === 'day'" type="date" class="time-picker" 
+               [value]="selectedDate" (change)="onDateChange($event)" [max]="formatDate(today)"/>
+        
+        <input *ngIf="currentMode === 'month'" type="month" class="time-picker" 
+               [value]="selectedMonth" (change)="onMonthChange($event)"/>
+        
+        <input *ngIf="currentMode === 'year'" type="number" class="time-picker" 
+               [value]="selectedYear" (change)="onYearChange($event)" min="2000" [max]="currentYear"/>
+      </div>
+    </div>
+
+    <div class="chart-wrapper">
+      @if (isLoading) {
+        <div class="loading-overlay">
+          <div class="spinner"></div>
+        </div>
+      }
+      <canvas #revenueChart></canvas>
+    </div>
+  </div>
+
 </div>

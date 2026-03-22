@@ -1,0 +1,21 @@
+<div class="confirm-dialog">
+  <div class="dialog-header">
+    <h2 mat-dialog-title>{{ data.title || 'Xác nhận' }}</h2>
+    <button mat-icon-button (click)="onCancel()" class="close-btn">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  
+  <mat-dialog-content>
+    <p>{{ data.message }}</p>
+  </mat-dialog-content>
+  
+  <mat-dialog-actions align="end" class="dialog-actions">
+    <button mat-button (click)="onCancel()" class="btn-cancel">
+      {{ data.cancelText || 'Hủy' }}
+    </button>
+    <button mat-flat-button color="warn" (click)="onConfirm()" class="btn-confirm">
+      {{ data.confirmText || 'Xác nhận xóa' }}
+    </button>
+  </mat-dialog-actions>
+</div>

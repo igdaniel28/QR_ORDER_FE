@@ -51,6 +51,9 @@
                 <!-- PRODUCT GRID -->
                 <div class="product-grid">
                     <div class="product-card" *ngFor="let product of group.products">
+                        <button class="delete-btn" (click)="deleteProduct(product, $event)" title="Xóa món ăn">
+                            <mat-icon>delete</mat-icon>
+                        </button>
                         <div class="card-image">
                             <img [src]="product.imageUrl" [alt]="product.name">
                         </div>

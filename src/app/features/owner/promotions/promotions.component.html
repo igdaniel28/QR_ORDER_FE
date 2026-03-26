@@ -1,0 +1,111 @@
+<div class="promotions-container">
+  <!-- Header Section -->
+  <div class="search-filter-section">
+    <div class="search-frame">
+      <div class="search-bar-wrapper">
+        <div class="input-container search-input-group">
+          <mat-icon class="search-icon">search</mat-icon>
+          <input type="text" placeholder="Tìm kiếm khuyến mãi..." class="search-input"
+                 (input)="onSearch($event)">
+        </div>
+      </div>
+    </div>
+    <div class="action-frame">
+      <button class="btn-add-table" (click)="openAddModal()">
+        <mat-icon>add</mat-icon>
+        Thêm khuyến mãi
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Đang tải danh sách khuyến mãi...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && promotions.length === 0" class="empty-state">
+    <mat-icon>card_giftcard</mat-icon>
+    <p>Chưa có chương trình khuyến mãi nào.</p>
+  </div>
+
+  <!-- Grid View -->
+  <div *ngIf="!isLoading && promotions.length > 0" class="promo-grid">
+    <div *ngFor="let promo of promotions" class="promo-card">
+      <div class="promo-card-preview" [class.no-image]="!promo.promotionImage">
+        <img *ngIf="promo.promotionImage" [src]="promo.promotionImage" alt="{{ promo.name }}">
+        <div *ngIf="!promo.promotionImage" class="placeholder-icon">
+          <mat-icon>local_offer</mat-icon>
+        </div>
+        
+        <div class="discount-badge">
+          {{ formatDiscount(promo) }}
+        </div>
+      </div>
+
+      <div class="promo-card-content">
+        <div class="promo-header-row">
+          <h3 class="promo-title">{{ promo.name }}</h3>
+          <span class="status-badge" [ngClass]="getPromoStatus(promo).class">
+            {{ getPromoStatus(promo).label }}
+          </span>
+        </div>
+        
+        <p class="promo-description">{{ promo.description || 'Không có mô tả' }}</p>
+        
+        <div class="promo-details">
+          <div class="detail-row">
+            <mat-icon class="detail-icon">play_circle_filled</mat-icon>
+            <span>Bắt đầu: {{ formatDate(promo.startDate) }}</span>
+          </div>
+          <div class="detail-row">
+            <mat-icon class="detail-icon">stop_circle</mat-icon>
+            <span>Kết thúc: {{ formatDate(promo.endDate) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="promo-card-actions">
+        <!-- Nút Trạng thái -->
+        <button class="btn-toggle" 
+                [ngClass]="promo.active ? 'btn-danger' : 'btn-success'"
+                (click)="toggleStatus(promo)">
+          <mat-icon>{{ promo.active ? 'block' : 'check_circle' }}</mat-icon>
+          {{ promo.active ? 'Tạm ngưng' : 'Kích hoạt' }}
+        </button>
+
+        <!-- Nút Xem Món -->
+        <button class="btn-view" (click)="viewProducts(promo)">
+          <mat-icon>fastfood</mat-icon>
+          Xem món áp dụng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div *ngIf="!isLoading && totalPages > 1" class="pagination-container">
+    <div class="pagination-info">
+      Hiển thị {{(currentPage * pageSize) + 1}} - 
+      {{(currentPage * pageSize) + promotions.length}} 
+      trong số {{totalElements}} khuyến mãi
+    </div>
+    
+    <div class="pagination">
+      <button class="page-btn nav-btn" [disabled]="currentPage === 0" (click)="goToPage(currentPage - 1)">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      
+      <button class="page-btn" *ngFor="let page of pages" 
+              [class.active]="page === currentPage"
+              (click)="goToPage(page)">
+        {{ page + 1 }}
+      </button>
+      
+      <button class="page-btn nav-btn" [disabled]="currentPage === totalPages - 1" (click)="goToPage(currentPage + 1)">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>

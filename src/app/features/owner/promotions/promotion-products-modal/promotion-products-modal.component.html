@@ -1,0 +1,80 @@
+<div class="modal-container">
+  <!-- Header Modal -->
+  <div class="modal-header">
+    <div class="title-wrapper">
+      <h2 class="modal-title">Xem chi tiết khuyến mãi</h2>
+      <p class="modal-subtitle">Đang áp dụng cho {{ products.length }} món ăn</p>
+    </div>
+    
+    <!-- Info Badge của Khuyến Mãi -->
+    <div class="promo-info-badge">
+      <div class="promo-icon"><mat-icon>local_offer</mat-icon></div>
+      <div class="promo-text">
+        <span class="promo-name">{{ promotion.name }}</span>
+        <span class="promo-value">
+          <mat-icon>sell</mat-icon>
+          <span *ngIf="promotion.discountType === 'PERCENTAGE'">Giảm {{ promotion.discountValue }}%</span>
+          <span *ngIf="promotion.discountType === 'FIXED_AMOUNT'">Giảm {{ formatCurrency(promotion.discountValue) }}</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Body Content -->
+  <div class="modal-body">
+    <!-- State Đang tải -->
+    <div *ngIf="isLoading" class="state-container loading">
+      <div class="spinner"></div>
+      <p>Đang lấy danh sách các món ăn...</p>
+    </div>
+
+    <!-- State Trống -->
+    <div *ngIf="!isLoading && products.length === 0" class="state-container empty">
+      <div class="empty-icon-wrap">
+        <mat-icon>no_meals_ouline</mat-icon>
+      </div>
+      <h3>Không có món ăn nào</h3>
+      <p>Khuyến mãi này chưa được áp dụng cho món ăn nào trên Menu.</p>
+    </div>
+
+    <!-- Danh sách Grid Card Món Ăn (Tương tự Category Products) -->
+    <div *ngIf="!isLoading && products.length > 0" class="products-grid">
+      <div *ngFor="let product of products" class="product-card">
+        <div class="product-image">
+          <img *ngIf="product.imageUrl" [src]="product.imageUrl" [alt]="product.name">
+          <div *ngIf="!product.imageUrl" class="placeholder"><mat-icon>fastfood</mat-icon></div>
+          
+          <!-- Nhãn Giá Đã Giảm -->
+          <div class="sale-price-badge" *ngIf="product.isPromoted">
+            {{ formatCurrency(product.salePrice) }}
+          </div>
+        </div>
+        
+        <div class="product-info">
+          <div class="header-with-actions">
+            <h4 class="product-name">{{ product.name }}</h4>
+            <button class="btn-icon-danger" (click)="removeProduct(product)" matTooltip="Gỡ món này khỏi khuyến mãi">
+               <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
+          <span class="category-chip">{{ product.categoryName }}</span>
+          
+          <div class="price-row">
+             <span class="original-price" [class.line-through]="product.isPromoted">
+               {{ formatCurrency(product.price) }}
+             </span>
+             <span class="discount-tag" *ngIf="product.isPromoted">{{ product.promotionTag }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Actions -->
+  <div class="modal-footer">
+    <button type="button" class="btn btn-primary" (click)="openAddProductsModal()">
+      <mat-icon>add</mat-icon> Thêm món ăn
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="closeDialog()">Đóng</button>
+  </div>
+</div>

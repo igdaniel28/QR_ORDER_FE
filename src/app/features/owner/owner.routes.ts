@@ -30,6 +30,13 @@ export const ownerRoutes: Routes = [
             ),
     },
     {
+        path: 'promotions',
+        loadComponent: () =>
+            import('./promotions/promotions.component').then(
+                (m) => m.PromotionsComponent
+            ),
+    },
+    {
         path: '',
         redirectTo: 'dashboard',
         pathMatch: 'full',

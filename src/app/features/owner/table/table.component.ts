@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { HttpClient } from '@angular/common/http';
@@ -8,6 +8,8 @@ import { AdminSnackbarComponent } from '../../admin/components/admin-snackbar/ad
 import { AddTableModalComponent } from './add-table-modal/add-table-modal.component';
 import { QrCodeModalComponent } from './qr-code-modal/qr-code-modal.component';
 import { environment } from '../../../../environments/environment';
+import { WebsocketService } from '../../../core/services/websocket.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-table',
@@ -16,15 +18,29 @@ import { environment } from '../../../../environments/environment';
   templateUrl: './table.component.html',
   styleUrl: './table.component.css'
 })
-export class TableComponent implements OnInit {
+export class TableComponent implements OnInit, OnDestroy {
   private http = inject(HttpClient);
   private snackBar = inject(MatSnackBar);
   private dialog = inject(MatDialog);
+  private websocketService = inject(WebsocketService);
+  private wsSubscriptions: Subscription = new Subscription();
 
   tables: any[] = [];
 
   ngOnInit() {
     this.loadTables();
+
+    // Lắng nghe WebSocket: reload bàn khi có đơn hàng mới (trạng thái bàn thay đổi)
+    this.wsSubscriptions.add(
+      this.websocketService.orderUpdates$.subscribe(() => {
+        console.log('[WS] Order changed → reload bàn');
+        this.loadTables();
+      })
+    );
+  }
+
+  ngOnDestroy() {
+    this.wsSubscriptions.unsubscribe();
   }
 
   loadTables() {

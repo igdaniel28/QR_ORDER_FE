@@ -1,0 +1,86 @@
+<div class="table-management-container">
+  <div class="search-filter-section">
+      <div class="search-frame">
+          <div class="search-bar-wrapper">
+              <div class="input-container search-input-group">
+                  <mat-icon class="search-icon">search</mat-icon>
+                  <input type="text" placeholder="Tìm kiếm danh mục..." class="search-input">
+              </div>
+
+              <button class="search-button">
+                  Tìm kiếm
+              </button>
+          </div>
+      </div>
+
+      <div class="action-frame">
+          <button class="btn-add-table" (click)="openAddModal()">
+              <mat-icon>add</mat-icon>
+              Thêm danh mục mới
+          </button>
+      </div>
+  </div>
+
+  <div class="table-list-section">
+      <table class="data-table">
+          <thead>
+              <tr>
+                  <th class="col-stt">STT</th>
+                  <th class="col-name">Tên danh mục</th>
+                  <th class="col-desc">Mô tả</th>
+                  <th class="col-actions">Thao tác</th>
+              </tr>
+          </thead>
+          <tbody>
+              <ng-container *ngIf="categories && categories.length > 0; else noData">
+                  <tr *ngFor="let category of pagedCategories; let i = index">
+                      <td class="col-stt">{{ (currentPage - 1) * pageSize + i + 1 | number:'2.0-0' }}</td>
+                      <td class="col-name">
+                          <div class="table-name-group">
+                              <span class="primary-name">{{ category.name }}</span>
+                          </div>
+                      </td>
+                      <td class="col-desc">
+                          <span class="sub-name">{{ category.description || 'Không có mô tả' }}</span>
+                      </td>
+                      <td class="col-actions">
+                          <button class="action-btn view-btn" (click)="openProductsModal(category)" title="Xem các món ăn">
+                              <mat-icon>visibility</mat-icon>
+                          </button>
+                          <button class="action-btn edit-btn" (click)="openEditModal(category)" title="Cập nhật">
+                              <mat-icon>edit</mat-icon>
+                          </button>
+                          <button class="action-btn delete-btn" (click)="deleteCategory(category)" title="Xóa">
+                              <mat-icon>delete_outline</mat-icon>
+                          </button>
+                      </td>
+                  </tr>
+              </ng-container>
+              <ng-template #noData>
+                  <tr>
+                      <td colspan="4" class="no-data-cell">
+                          <div *ngIf="isLoading">Đang tải dữ liệu...</div>
+                          <div *ngIf="!isLoading">Chưa có danh mục nào.</div>
+                      </td>
+                  </tr>
+              </ng-template>
+          </tbody>
+      </table>
+
+      <!-- Phân trang -->
+      <div class="pagination-wrapper" *ngIf="categories.length > 0">
+        <div class="pagination-info">
+            Hiển thị <strong>{{ pagedCategories.length }}</strong> trên tổng số <strong>{{ categories.length }}</strong>
+        </div>
+        <div class="pagination-controls">
+            <button class="page-nav-btn" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">Trang trước</button>
+            <button class="page-num-btn" *ngFor="let page of getPages()" 
+                    [class.active]="page === currentPage"
+                    (click)="changePage(page)">
+                {{ page }}
+            </button>
+            <button class="page-nav-btn" [disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">Trang tiếp</button>
+        </div>
+      </div>
+  </div>
+</div>

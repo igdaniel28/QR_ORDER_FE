@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { forkJoin, Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { forkJoin, Observable, of } from 'rxjs';
+import { map, catchError } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
 
 export interface RevenueResponse {
@@ -24,19 +24,29 @@ export class RevenueService {
     /** Lấy doanh thu 1 ngày cụ thể */
     getByDay(date: string): Observable<RevenueResponse> {
         return this.http.get<ApiWrapper>(`${this.base}/daily?date=${date}`)
-            .pipe(map(r => r.data));
+            .pipe(
+                map(r => r?.data || { period: date, revenue: 0, orderCount: 0 }),
+                catchError(() => of({ period: date, revenue: 0, orderCount: 0 }))
+            );
     }
 
     /** Lấy doanh thu 1 tháng cụ thể */
     getByMonth(year: number, month: number): Observable<RevenueResponse> {
+        const periodStr = `${year}-${String(month).padStart(2, '0')}`;
         return this.http.get<ApiWrapper>(`${this.base}/monthly?year=${year}&month=${month}`)
-            .pipe(map(r => r.data));
+            .pipe(
+                map(r => r?.data || { period: periodStr, revenue: 0, orderCount: 0 }),
+                catchError(() => of({ period: periodStr, revenue: 0, orderCount: 0 }))
+            );
     }
 
     /** Lấy doanh thu 1 năm cụ thể */
     getByYear(year: number): Observable<RevenueResponse> {
         return this.http.get<ApiWrapper>(`${this.base}/yearly?year=${year}`)
-            .pipe(map(r => r.data));
+            .pipe(
+                map(r => r?.data || { period: String(year), revenue: 0, orderCount: 0 }),
+                catchError(() => of({ period: String(year), revenue: 0, orderCount: 0 }))
+            );
     }
 
     /** Lấy doanh thu 7 ngày kết thúc vào 1 ngày cụ thể */

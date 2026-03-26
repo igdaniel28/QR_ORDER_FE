@@ -1,0 +1,33 @@
+<div class="modal-container">
+  <div class="modal-header">
+    <h2 class="modal-title">Món ăn trong: {{ categoryName }}</h2>
+  </div>
+
+  <div class="modal-body">
+    <div *ngIf="isLoading" class="loading-state">
+      <span class="spinner"></span>
+      <p>Đang tải món ăn...</p>
+    </div>
+
+    <div *ngIf="!isLoading && products.length === 0" class="empty-state">
+      <p>Chưa có món ăn nào trong danh mục này.</p>
+    </div>
+
+    <div *ngIf="!isLoading && products.length > 0" class="products-list">
+      <div class="product-item" *ngFor="let product of products">
+        <div class="product-image">
+          <img [src]="product.imageUrl || 'assets/images/default-food.png'" alt="{{ product.name }}" onerror="this.src='https://via.placeholder.com/80?text=No+Image'">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">{{ product.name }}</h3>
+          <p class="product-desc">{{ product.description || 'Không có mô tả' }}</p>
+          <span class="product-price">{{ formatPrice(product.price) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn-cancel" (click)="closeModal()">Đóng</button>
+  </div>
+</div>

@@ -1,4 +1,108 @@
 <div class="dashboard">
-    <h2>Cashier Dashboard</h2>
-    <p>Chào mừng đến trang thu ngân.</p>
+
+  <!-- ===== ROW 1: STAT CARDS ===== -->
+  <div class="stats-row">
+
+    <!-- Card Tổng doanh thu -->
+    <div class="stat-card revenue-card">
+      <div class="card-header">
+        <span class="card-label">Tổng doanh thu</span>
+      </div>
+      <div class="card-value revenue-value">
+        {{ isLoading ? '...' : formatCurrency(totalRevenue) }}
+      </div>
+      <div class="card-sub positive">
+        <span class="dot-icon">↑</span>
+        {{ totalOrders }} đơn đã thanh toán
+      </div>
+    </div>
+
+    <!-- Card Số lượng đơn hàng -->
+    <div class="stat-card">
+      <div class="card-header">
+        <span class="card-label">Số lượng đơn hàng</span>
+      </div>
+      <div class="card-value">
+        {{ isLoading ? '...' : totalOrders.toLocaleString('vi-VN') }}
+      </div>
+      <div class="card-sub positive">
+        <span class="dot-icon">↑</span>
+        Dựa trên đơn PAID
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== ROW 2: CHART ===== -->
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <h3 class="chart-title">Phân tích doanh thu</h3>
+        <p class="chart-sub">{{ chartTitle }}</p>
+      </div>
+      <div class="chart-controls">
+        <button class="btn-current" [class.active]="isCurrent" (click)="resetToCurrent()">Hiện tại</button>
+        
+        <input *ngIf="currentMode === 'day'" type="date" class="time-picker" 
+               [value]="selectedDate" (change)="onDateChange($event)" [max]="formatDate(today)"/>
+        
+        <input *ngIf="currentMode === 'month'" type="month" class="time-picker" 
+               [value]="selectedMonth" (change)="onMonthChange($event)"/>
+        
+        <input *ngIf="currentMode === 'year'" type="number" class="time-picker" 
+               [value]="selectedYear" (change)="onYearChange($event)" min="2000" [max]="currentYear"/>
+      </div>
+    </div>
+
+    <div class="chart-wrapper">
+      @if (isLoading) {
+        <div class="loading-overlay">
+          <div class="spinner"></div>
+        </div>
+      }
+      <canvas #revenueChart></canvas>
+    </div>
+  </div>
+
+  <!-- ===== ROW 3: RECENT ORDERS ===== -->
+  <div class="orders-card">
+    <div class="orders-header">
+      <h3 class="orders-title">Đơn hàng thanh toán gần đây</h3>
+      <p class="orders-sub">10 đơn hàng PAID mới nhất</p>
+    </div>
+
+    <div class="table-responsive">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>Mã đơn</th>
+            <th>Bàn</th>
+            <th>Thời gian</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of recentOrders">
+            <td class="col-id">#{{ order.id }}</td>
+            <td class="col-table">{{ order.tableName || 'Bàn trống' }}</td>
+            <td class="col-time">{{ order.createdAt ? (order.createdAt | date:'dd/MM/yyyy HH:mm') : 'N/A' }}</td>
+            <td class="col-price">{{ formatCurrency(order.totalPrice || order.totalAmount || 0) }}</td>
+            <td class="col-status">
+              <span class="status-badge paid">Đã thanh toán</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="isOrdersLoading" class="feedback-state">
+        <div class="spinner small"></div>
+        <span>Đang tải đơn hàng...</span>
+      </div>
+      <div *ngIf="!isOrdersLoading && recentOrders.length === 0" class="feedback-state">
+        <span>Không có đơn hàng PAID nào gần đây.</span>
+      </div>
+    </div>
+  </div>
+
 </div>

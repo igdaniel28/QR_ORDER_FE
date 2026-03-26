@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
@@ -6,6 +6,8 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
 import { AddProductModalComponent } from './add-product-modal/add-product-modal.component';
 import { ConfirmModalComponent } from '../../../shared/components/confirm-modal/confirm-modal.component';
+import { WebsocketService } from '../../../core/services/websocket.service';
+import { Subscription } from 'rxjs';
 
 interface Product {
     id: number;
@@ -31,9 +33,11 @@ interface ProductGroup {
     templateUrl: './menu.component.html',
     styleUrl: './menu.component.css'
 })
-export class MenuComponent implements OnInit {
+export class MenuComponent implements OnInit, OnDestroy {
     private http = inject(HttpClient);
     private dialog = inject(MatDialog);
+    private websocketService = inject(WebsocketService);
+    private wsSubscriptions: Subscription = new Subscription();
 
     groupedProducts: ProductGroup[] = [];
     allProducts: Product[] = [];
@@ -43,6 +47,26 @@ export class MenuComponent implements OnInit {
 
     ngOnInit() {
         this.loadProducts();
+
+        // Lắng nghe WebSocket: reload khi sản phẩm thay đổi
+        this.wsSubscriptions.add(
+            this.websocketService.productUpdates$.subscribe(() => {
+                console.log('[WS] Product changed → reload menu');
+                this.loadProducts();
+            })
+        );
+
+        // Lắng nghe WebSocket: reload khi danh mục thay đổi (tên danh mục có thể thay đổi)
+        this.wsSubscriptions.add(
+            this.websocketService.categoryUpdates$.subscribe(() => {
+                console.log('[WS] Category changed → reload menu');
+                this.loadProducts();
+            })
+        );
+    }
+
+    ngOnDestroy() {
+        this.wsSubscriptions.unsubscribe();
     }
 
     loadProducts() {

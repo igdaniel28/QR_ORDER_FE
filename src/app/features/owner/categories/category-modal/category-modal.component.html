@@ -1,0 +1,33 @@
+<div class="modal-container">
+  <div class="modal-header">
+    <h2 class="modal-title">{{ isEditMode ? 'Chỉnh sửa danh mục' : 'Thêm danh mục mới' }}</h2>
+  </div>
+
+  <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
+    <div class="modal-body">
+      <!-- Tên Danh Mục -->
+      <div class="form-group">
+        <label for="name">Tên danh mục <span class="text-danger">*</span></label>
+        <input id="name" type="text" formControlName="name" class="form-control" placeholder="Ví dụ: Món Khai Vị">
+        <div *ngIf="categoryForm.get('name')?.invalid && (categoryForm.get('name')?.touched || categoryForm.get('name')?.dirty)" class="error-text">
+          <small *ngIf="categoryForm.get('name')?.errors?.['required']">Tên danh mục là bắt buộc.</small>
+          <small *ngIf="categoryForm.get('name')?.errors?.['maxlength']">Tối đa 100 ký tự.</small>
+        </div>
+      </div>
+
+      <!-- Mô tả -->
+      <div class="form-group">
+        <label for="description">Mô tả</label>
+        <textarea id="description" formControlName="description" class="form-control" rows="4" placeholder="Ví dụ: Các món nhẹ nhàng kích thích vị giác..."></textarea>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn-cancel" (click)="closeModal()" [disabled]="isSubmitting">Hủy</button>
+      <button type="submit" class="btn-submit" [disabled]="isSubmitting">
+        <span *ngIf="isSubmitting" class="spinner"></span>
+        {{ isEditMode ? 'Lưu thay đổi' : 'Thêm danh mục' }}
+      </button>
+    </div>
+  </form>
+</div>

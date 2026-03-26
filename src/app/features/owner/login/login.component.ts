@@ -52,7 +52,7 @@ export class LoginComponent {
           if (role === 'SERVER') {
               this.router.navigate(['/staff/dashboard']);
           } else if (role === 'CASHIER') {
-              this.router.navigate(['/cashier/dashboard']);
+              this.router.navigate(['/cashier/tables']);
           } else {
               this.router.navigate(['/owner/dashboard']);
           }

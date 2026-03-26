@@ -64,4 +64,46 @@
     </div>
   </div>
 
+  <!-- ===== ROW 3: RECENT ORDERS ===== -->
+  <div class="orders-card">
+    <div class="orders-header">
+      <h3 class="orders-title">Đơn hàng thanh toán gần đây</h3>
+      <p class="orders-sub">10 đơn hàng PAID mới nhất</p>
+    </div>
+
+    <div class="table-responsive">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>Mã đơn</th>
+            <th>Bàn</th>
+            <th>Thời gian</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of recentOrders">
+            <td class="col-id">#{{ order.id }}</td>
+            <td class="col-table">{{ order.tableName || 'Bàn trống' }}</td>
+            <td class="col-time">{{ order.createdAt ? (order.createdAt | date:'dd/MM/yyyy HH:mm') : 'N/A' }}</td>
+            <td class="col-price">{{ formatCurrency(order.totalPrice || order.totalAmount || 0) }}</td>
+            <td class="col-status">
+              <span class="status-badge paid">Đã thanh toán</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Empty / Loading States -->
+      <div *ngIf="isOrdersLoading" class="feedback-state">
+        <div class="spinner small"></div>
+        <span>Đang tải đơn hàng...</span>
+      </div>
+      <div *ngIf="!isOrdersLoading && recentOrders.length === 0" class="feedback-state">
+        <span>Không có đơn hàng PAID nào gần đây.</span>
+      </div>
+    </div>
+  </div>
+
 </div>

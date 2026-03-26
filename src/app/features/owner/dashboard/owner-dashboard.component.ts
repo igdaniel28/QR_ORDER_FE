@@ -3,6 +3,8 @@ import {
     ViewChild, ElementRef, inject, PLATFORM_ID
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../../../environments/environment';
 import { RevenueService, RevenueResponse } from '../../../core/services/revenue.service';
 
 type ViewMode = 'day' | 'month' | 'year';
@@ -19,12 +21,16 @@ export class OwnerDashboardComponent implements OnInit, OnDestroy, AfterViewInit
 
     private revenueService = inject(RevenueService);
     private platformId = inject(PLATFORM_ID);
+    private http = inject(HttpClient);
     private chartInstance: any = null;
 
     currentMode: ViewMode = 'day';
     totalRevenue: number = 0;
     totalOrders: number = 0;
     isLoading = false;
+
+    recentOrders: any[] = [];
+    isOrdersLoading = false;
 
     labels: string[] = [];
     dataPoints: number[] = [];
@@ -38,7 +44,9 @@ export class OwnerDashboardComponent implements OnInit, OnDestroy, AfterViewInit
     selectedMonth: string = `${this.currentYear}-${String(this.currentMonth).padStart(2, '0')}`;
     selectedYear: number = this.currentYear;
 
-    ngOnInit(): void {}
+    ngOnInit(): void {
+        this.loadRecentOrders();
+    }
 
     ngAfterViewInit(): void {
         if (isPlatformBrowser(this.platformId)) {
@@ -259,5 +267,20 @@ export class OwnerDashboardComponent implements OnInit, OnDestroy, AfterViewInit
         if (this.currentMode === 'day') return '7 ngày kết thúc vào ' + this.formatLabel(this.selectedDate, 'day');
         if (this.currentMode === 'month') return `Năm ${this.selectedMonth.split('-')[0]}`;
         return `5 năm kết thúc vào ${this.selectedYear}`;
+    }
+
+    private loadRecentOrders(): void {
+        this.isOrdersLoading = true;
+        this.http.get<any>(`${environment.apiUrl}/api/orders?status=PAID`).subscribe({
+            next: (res) => {
+                const orders = res.data || [];
+                this.recentOrders = orders.slice(0, 10);
+                this.isOrdersLoading = false;
+            },
+            error: (err) => {
+                console.error('Lỗi tải đơn hàng gần đây:', err);
+                this.isOrdersLoading = false;
+            }
+        });
     }
 }

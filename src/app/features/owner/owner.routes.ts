@@ -23,6 +23,13 @@ export const ownerRoutes: Routes = [
             ),
     },
     {
+        path: 'categories',
+        loadComponent: () =>
+            import('./categories/categories.component').then(
+                (m) => m.CategoriesComponent
+            ),
+    },
+    {
         path: '',
         redirectTo: 'dashboard',
         pathMatch: 'full',

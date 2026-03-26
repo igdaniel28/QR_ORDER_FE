@@ -16,6 +16,8 @@ export class AuthService {
     private tokenKey = 'auth_token';
     private roleKey = 'user_role';
     private nameKey = 'user_full_name';
+    private tokenExpiryKey = 'auth_token_expiry';
+    private readonly TOKEN_TTL_MS = 24 * 60 * 60 * 1000; // 1 ngày = 24 giờ
     private apiUrl = `${environment.apiUrl}/api`;
 
     login(userName: string, password: string): Observable<LoginResponse> {
@@ -37,11 +39,25 @@ export class AuthService {
 
     getToken(): string | null {
         if (typeof localStorage === 'undefined') return null;
-        return localStorage.getItem(this.tokenKey);
+        const token = localStorage.getItem(this.tokenKey);
+        const expiry = localStorage.getItem(this.tokenExpiryKey);
+        if (token && expiry) {
+            const expiryTime = parseInt(expiry, 10);
+            if (Date.now() > expiryTime) {
+                // Token đã quá hạn 24 giờ, tự động xóa
+                console.warn('[Auth] Token hết hạn, tự động đăng xuất.');
+                this.logout();
+                return null;
+            }
+        }
+        return token;
     }
 
     setToken(token: string): void {
         localStorage.setItem(this.tokenKey, token);
+        // Lưu thời điểm hết hạn = hiện tại + 1 ngày
+        const expiry = Date.now() + this.TOKEN_TTL_MS;
+        localStorage.setItem(this.tokenExpiryKey, String(expiry));
     }
 
     getRole(): string | null {
@@ -73,5 +89,6 @@ export class AuthService {
     logout(): void {
         localStorage.removeItem(this.tokenKey);
         localStorage.removeItem(this.roleKey);
+        localStorage.removeItem(this.tokenExpiryKey);
     }
 }

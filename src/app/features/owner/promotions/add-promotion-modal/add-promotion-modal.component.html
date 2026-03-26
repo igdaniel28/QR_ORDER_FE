@@ -1,0 +1,157 @@
+<div class="modal-container">
+  <!-- Header -->
+  <div class="modal-header">
+    <div>
+      <h2 class="modal-title">Thêm khuyến mãi mới</h2>
+      <p class="modal-subtitle">Điền đầy đủ thông tin để tạo chương trình giảm giá</p>
+    </div>
+    <button class="btn-close" (click)="closeDialog()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Body -->
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="modal-body">
+
+      <!-- Lỗi tổng quát -->
+      <div class="alert-error" *ngIf="errorMessage">
+        <mat-icon>error_outline</mat-icon>
+        {{ errorMessage }}
+      </div>
+
+      <!-- Row 1: Tên khuyến mãi -->
+      <div class="form-group">
+        <label class="form-label required">Tên khuyến mãi</label>
+        <input type="text" class="form-control" formControlName="name"
+               placeholder="VD: Giảm giá mùa hè, Flash sale cuối tuần..."
+               [class.is-invalid]="f['name'].invalid && f['name'].touched">
+        <div class="error-msg" *ngIf="f['name'].invalid && f['name'].touched">
+          <span *ngIf="f['name'].errors?.['required']">Tên khuyến mãi không được để trống.</span>
+          <span *ngIf="f['name'].errors?.['minlength']">Tên phải có ít nhất 3 ký tự.</span>
+        </div>
+      </div>
+
+      <!-- Row 2: Mô tả -->
+      <div class="form-group">
+        <label class="form-label">Mô tả <span class="optional">(tuỳ chọn)</span></label>
+        <textarea class="form-control" formControlName="description" rows="2"
+                  placeholder="Mô tả ngắn về chương trình khuyến mãi..."></textarea>
+      </div>
+
+      <!-- Row 3: Loại giảm giá + Giá trị -->
+      <div class="form-row-2col">
+        <div class="form-group">
+          <label class="form-label required">Loại giảm giá</label>
+          <div class="discount-type-toggle">
+            <button type="button" class="toggle-btn" 
+                    [class.active]="discountType === 'PERCENTAGE'"
+                    (click)="form.get('discountType')?.setValue('PERCENTAGE')">
+              <mat-icon>percent</mat-icon> Phần trăm (%)
+            </button>
+            <button type="button" class="toggle-btn"
+                    [class.active]="discountType === 'FIXED_AMOUNT'"
+                    (click)="form.get('discountType')?.setValue('FIXED_AMOUNT')">
+              <mat-icon>payments</mat-icon> Số tiền cố định (đ)
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required">
+            Giá trị giảm 
+            <span *ngIf="discountType === 'PERCENTAGE'">(tối đa 100%)</span>
+            <span *ngIf="discountType === 'FIXED_AMOUNT'">(VNĐ)</span>
+          </label>
+          <div class="input-with-unit">
+            <input type="number" class="form-control" formControlName="discountValue"
+                   min="1" [max]="discountType === 'PERCENTAGE' ? 100 : null"
+                   placeholder="VD: 10"
+                   [class.is-invalid]="f['discountValue'].invalid && f['discountValue'].touched">
+            <span class="unit-badge">{{ discountType === 'PERCENTAGE' ? '%' : 'đ' }}</span>
+          </div>
+          <div class="error-msg" *ngIf="f['discountValue'].invalid && f['discountValue'].touched">
+            Giá trị giảm phải lớn hơn 0.
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 4: Ngày bắt đầu + Ngày kết thúc -->
+      <div class="form-row-2col">
+        <div class="form-group">
+          <label class="form-label required">Ngày bắt đầu</label>
+          <div class="date-picker-group" [class.is-invalid]="startDateError">
+            <select class="date-select" [(ngModel)]="startDay" [ngModelOptions]="{standalone: true}">
+              <option value="">Ngày</option>
+              <option *ngFor="let d of days" [value]="d">{{ d }}</option>
+            </select>
+            <span class="date-sep">/</span>
+            <select class="date-select" [(ngModel)]="startMonth" [ngModelOptions]="{standalone: true}">
+              <option value="">Tháng</option>
+              <option *ngFor="let m of months" [value]="m">{{ m }}</option>
+            </select>
+            <span class="date-sep">/</span>
+            <select class="date-select year-select" [(ngModel)]="startYear" [ngModelOptions]="{standalone: true}">
+              <option value="">Năm</option>
+              <option *ngFor="let y of years" [value]="y">{{ y }}</option>
+            </select>
+          </div>
+          <div class="error-msg" *ngIf="startDateError">Vui lòng chọn ngày bắt đầu.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required">Ngày kết thúc</label>
+          <div class="date-picker-group" [class.is-invalid]="endDateError">
+            <select class="date-select" [(ngModel)]="endDay" [ngModelOptions]="{standalone: true}">
+              <option value="">Ngày</option>
+              <option *ngFor="let d of days" [value]="d">{{ d }}</option>
+            </select>
+            <span class="date-sep">/</span>
+            <select class="date-select" [(ngModel)]="endMonth" [ngModelOptions]="{standalone: true}">
+              <option value="">Tháng</option>
+              <option *ngFor="let m of months" [value]="m">{{ m }}</option>
+            </select>
+            <span class="date-sep">/</span>
+            <select class="date-select year-select" [(ngModel)]="endYear" [ngModelOptions]="{standalone: true}">
+              <option value="">Năm</option>
+              <option *ngFor="let y of years" [value]="y">{{ y }}</option>
+            </select>
+          </div>
+          <div class="error-msg" *ngIf="endDateError">Vui lòng chọn ngày kết thúc.</div>
+        </div>
+      </div>
+
+      <!-- Row 5: Ảnh khuyến mãi -->
+      <div class="form-group">
+        <label class="form-label">Ảnh banner <span class="optional">(tuỳ chọn)</span></label>
+
+        <!-- Preview -->
+        <div class="image-preview-wrap" *ngIf="previewUrl">
+          <img [src]="previewUrl" alt="preview">
+          <button type="button" class="btn-remove-img" (click)="removeImage()">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+
+        <!-- Upload Zone -->
+        <label class="upload-zone" *ngIf="!previewUrl" for="file-upload">
+          <mat-icon>add_photo_alternate</mat-icon>
+          <span>Bấm để chọn ảnh</span>
+          <small>PNG, JPG, WEBP (Tối đa 5MB)</small>
+          <input type="file" id="file-upload" accept="image/*" (change)="onFileSelected($event)" hidden>
+        </label>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="closeDialog()">Hủy</button>
+      <button type="submit" class="btn btn-primary" [disabled]="isSubmitting">
+        <span *ngIf="isSubmitting" class="mini-spinner"></span>
+        <mat-icon *ngIf="!isSubmitting">add</mat-icon>
+        {{ isSubmitting ? 'Đang tạo...' : 'Tạo khuyến mãi' }}
+      </button>
+    </div>
+  </form>
+</div>

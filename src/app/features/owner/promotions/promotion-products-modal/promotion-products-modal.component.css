@@ -1,0 +1,319 @@
+.modal-container {
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  max-height: 85vh; /* Giới hạn chiều cao Modal */
+}
+
+/* HEADER */
+.modal-header {
+  padding: 24px 32px;
+  border-bottom: 1px solid #F3F4F6;
+  background-color: #F8F9FB;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title-wrapper h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 4px 0;
+}
+
+.title-wrapper p {
+  font-size: 14px;
+  color: #6B7280;
+  margin: 0;
+}
+
+.promo-info-badge {
+  display: flex;
+  align-items: center;
+  background-color: #FFF7ED;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid #FFEDD5;
+  gap: 12px;
+}
+
+.promo-icon {
+  background-color: #FFEDD5;
+  color: #D3641E;
+  height: 40px;
+  width: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.promo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.promo-name {
+  font-weight: 700;
+  font-size: 14px;
+  color: #9A3412;
+}
+
+.promo-value {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #C2410C;
+  font-weight: 600;
+}
+
+.promo-value mat-icon {
+  font-size: 14px;
+  height: 14px;
+  width: 14px;
+}
+
+/* BODY */
+.modal-body {
+  padding: 32px;
+  overflow-y: auto; /* Cuộn nội dung bên trong */
+  flex-grow: 1;
+  background-color: #fff;
+}
+
+/* Grid Sản Phẩm */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  border: 1px solid #F3F4F6;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+}
+
+.product-image {
+  height: 160px;
+  background-color: #F8F9FB;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder {
+  color: #D1D5DB;
+}
+.placeholder mat-icon {
+  font-size: 40px;
+  width: 40px;
+  height: 40px;
+}
+
+.sale-price-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #EF4444;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.product-info {
+  padding: 16px;
+}
+
+.product-name {
+  margin: 0 0 8px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.category-chip {
+  display: inline-block;
+  font-size: 12px;
+  background-color: #F3F4F6;
+  color: #4B5563;
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.original-price {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.original-price.line-through {
+  text-decoration: line-through;
+  color: #9CA3AF;
+  font-size: 13px;
+}
+
+.discount-tag {
+  background-color: #FEE2E2;
+  color: #DC2626;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Modals Buttons & Icons */
+.header-with-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.header-with-actions .product-name {
+  margin-bottom: 0; /* Override the default margin */
+  flex: 1;
+}
+
+.btn-icon-danger {
+  background: none;
+  border: none;
+  color: #9CA3AF;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.btn-icon-danger:hover {
+  background-color: #FEE2E2;
+  color: #DC2626;
+}
+
+.btn-icon-danger mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+/* States */
+.state-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+  color: #6B7280;
+  text-align: center;
+}
+
+.empty-icon-wrap {
+  background-color: #F3F4F6;
+  height: 64px;
+  width: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.empty-icon-wrap mat-icon { font-size: 32px; width: 32px; height: 32px; color: #9CA3AF; }
+
+.state-container h3 { font-size: 18px; color: #374151; margin: 0 0 8px 0; }
+.state-container p { font-size: 14px; margin: 0; }
+
+.spinner {
+  width: 40px; height: 40px;
+  border: 3px solid #E5E7EB; border-top-color: #D3641E;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* FOOTER */
+.modal-footer {
+  padding: 20px 32px;
+  border-top: 1px solid #F3F4F6;
+  background-color: #fff;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px; /* Thêm khoảng cách giữa 2 nút */
+}
+
+.btn {
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+}
+
+.btn mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.btn-secondary {
+  background-color: #fff;
+  border: 1px solid #D1D5DB;
+  color: #374151;
+}
+
+.btn-secondary:hover {
+  background-color: #F9FAFB;
+  color: #111827;
+  border-color: #9CA3AF;
+}
+
+/* Nút Thêm Món Ăn - Màu nhấn của hệ thống (cam) */
+.btn-primary {
+  background-color: #D3641E;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: #B25015;
+}

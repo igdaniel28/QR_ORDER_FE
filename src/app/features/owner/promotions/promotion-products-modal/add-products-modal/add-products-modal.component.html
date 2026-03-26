@@ -1,0 +1,74 @@
+<div class="modal-container">
+  <!-- Header -->
+  <div class="modal-header">
+    <div class="title-wrapper">
+      <h2 class="modal-title">Chọn món áp dụng khuyến mãi</h2>
+      <p class="modal-subtitle">Đã chọn {{ selectedCount }} món</p>
+    </div>
+    <div class="search-box">
+      <mat-icon class="search-icon">search</mat-icon>
+      <input type="text" placeholder="Tìm kiếm món ăn..." (input)="onSearchInput($event)">
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="modal-body">
+    <!-- State Đang tải -->
+    <div *ngIf="isLoading" class="state-container loading">
+      <div class="spinner"></div>
+      <p>Đang tải danh sách...</p>
+    </div>
+
+    <!-- State Trống (Tất cả món đã có trong KM hoặc không có món nào) -->
+    <div *ngIf="!isLoading && availableProducts.length === 0" class="state-container empty">
+      <mat-icon class="empty-icon">check_circle</mat-icon>
+      <h3>Hoàn tất</h3>
+      <p>Tất cả các món ăn trong bản menu đều đã được áp dụng khuyến mãi này.</p>
+    </div>
+
+    <!-- State Trống khi tìm kiếm -->
+    <div *ngIf="!isLoading && availableProducts.length > 0 && filteredProducts.length === 0" class="state-container empty">
+      <mat-icon class="empty-icon">search_off</mat-icon>
+      <h3>Không tìm thấy</h3>
+      <p>Không có món ăn nào khớp với từ khóa "{{ searchKeyword }}".</p>
+    </div>
+
+    <!-- Danh sách Món Ăn (List View) -->
+    <div *ngIf="!isLoading && filteredProducts.length > 0" class="products-list">
+      <div *ngFor="let product of filteredProducts" 
+           class="list-item" 
+           [class.selected]="product.selected"
+           (click)="toggleSelection(product)">
+        
+        <div class="checkbox-wrapper">
+          <mat-icon *ngIf="product.selected" class="checked-icon">check_box</mat-icon>
+          <mat-icon *ngIf="!product.selected" class="unchecked-icon">check_box_outline_blank</mat-icon>
+        </div>
+
+        <div class="item-image">
+          <img *ngIf="product.imageUrl" [src]="product.imageUrl" [alt]="product.name">
+          <div *ngIf="!product.imageUrl" class="placeholder"><mat-icon>fastfood</mat-icon></div>
+        </div>
+
+        <div class="item-info">
+          <h4 class="item-name">{{ product.name }}</h4>
+          <span class="item-category">{{ product.categoryName }}</span>
+        </div>
+
+        <div class="item-price">
+          {{ formatCurrency(product.price) }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="closeDialog()">Hủy</button>
+    <button type="button" class="btn btn-primary" 
+            [disabled]="selectedCount === 0"
+            (click)="confirmSelection()">
+      Áp dụng ({{ selectedCount }})
+    </button>
+  </div>
+</div>

@@ -37,6 +37,13 @@ export const ownerRoutes: Routes = [
             ),
     },
     {
+        path: 'staff',
+        loadComponent: () =>
+            import('./employees/employees.component').then(
+                (m) => m.EmployeesComponent
+            ),
+    },
+    {
         path: '',
         redirectTo: 'dashboard',
         pathMatch: 'full',

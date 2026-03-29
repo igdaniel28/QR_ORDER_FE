@@ -1,0 +1,74 @@
+<div class="modal-container">
+  <!-- Header -->
+  <div class="modal-header">
+    <div>
+      <h2 class="modal-title">Thêm nhân viên mới</h2>
+      <p class="modal-subtitle">Điền thông tin để tạo tài khoản. Mật khẩu mặc định là VibeFoodie&#64;123</p>
+    </div>
+    <button class="btn-close" (click)="closeDialog()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Body -->
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="modal-body">
+
+      <!-- Lỗi tổng quát -->
+      <div class="alert-error" *ngIf="errorMessage">
+        <mat-icon>error_outline</mat-icon>
+        {{ errorMessage }}
+      </div>
+
+      <!-- Họ và tên -->
+      <div class="form-group">
+        <label class="form-label required">Họ và tên</label>
+        <input type="text" class="form-control" formControlName="fullName"
+               placeholder="VD: Nguyễn Văn A"
+               [class.is-invalid]="f['fullName'].invalid && f['fullName'].touched">
+        <div class="error-msg" *ngIf="f['fullName'].invalid && f['fullName'].touched">
+           Vui lòng nhập họ và tên nhân viên.
+        </div>
+      </div>
+
+      <!-- Tên đăng nhập -->
+      <div class="form-group">
+        <label class="form-label required">Tên đăng nhập (Username)</label>
+        <input type="text" class="form-control" formControlName="userName"
+               placeholder="VD: nguyenvana123"
+               [class.is-invalid]="f['userName'].invalid && f['userName'].touched">
+        <div class="error-msg" *ngIf="f['userName'].invalid && f['userName'].touched">
+           Vui lòng nhập tên đăng nhập duy nhất cho nhân viên.
+        </div>
+      </div>
+
+      <!-- Vai trò -->
+      <div class="form-group">
+        <label class="form-label required">Vai trò / Chức vụ</label>
+        <div class="custom-select-wrapper" [class.is-invalid]="f['role'].invalid && f['role'].touched">
+           <select class="form-control select-role" formControlName="role">
+              <option value="" disabled selected>Chọn vai trò...</option>
+              <option value="CASHIER">Thu ngân (CASHIER)</option>
+              <option value="SERVER">Phục vụ (SERVER)</option>
+              <option value="CHEF">Bếp (CHEF)</option>
+           </select>
+           <mat-icon class="select-icon">expand_more</mat-icon>
+        </div>
+        <div class="error-msg" *ngIf="f['role'].invalid && f['role'].touched">
+           Vui lòng chọn vai trò.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="closeDialog()">Hủy</button>
+      <button type="submit" class="btn btn-primary" [disabled]="isSubmitting || form.invalid">
+        <span *ngIf="isSubmitting" class="mini-spinner"></span>
+        <mat-icon *ngIf="!isSubmitting">person_add</mat-icon>
+        {{ isSubmitting ? 'Đang tạo...' : 'Tạo nhân viên' }}
+      </button>
+    </div>
+  </form>
+</div>

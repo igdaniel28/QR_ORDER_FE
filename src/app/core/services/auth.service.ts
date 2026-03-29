@@ -87,8 +87,33 @@ export class AuthService {
     }
 
     logout(): void {
-        localStorage.removeItem(this.tokenKey);
-        localStorage.removeItem(this.roleKey);
-        localStorage.removeItem(this.tokenExpiryKey);
+        const token = this.getToken();
+        if (token) {
+            this.http.post(`${this.apiUrl}/auth/logout`, {}, {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }).subscribe({
+                next: () => {
+                    console.log('[Auth] Đã gọi API logout thành công');
+                    this.clearLocalData();
+                },
+                error: (err) => {
+                    console.error('[Auth] Lỗi khi gọi API logout', err);
+                    this.clearLocalData();
+                }
+            });
+        } else {
+            this.clearLocalData();
+        }
+    }
+
+    private clearLocalData() {
+        if (typeof window !== 'undefined' && localStorage) {
+            localStorage.removeItem(this.tokenKey);
+            localStorage.removeItem(this.roleKey);
+            localStorage.removeItem(this.tokenExpiryKey);
+            localStorage.removeItem(this.nameKey);
+        }
     }
 }

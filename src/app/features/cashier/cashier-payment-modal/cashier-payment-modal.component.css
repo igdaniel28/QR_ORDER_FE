@@ -291,3 +291,81 @@
 .btn-close-secondary:hover {
     background-color: #e2e2e2;
 }
+
+/* Order Items List */
+.order-items-container {
+    background-color: #fff;
+    border: 1px solid #EBEBEB;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 24px;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.items-title {
+    margin: 0 0 12px 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #4a3628;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+}
+
+.items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #ddd;
+}
+
+.item-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.item-name {
+    font-weight: 500;
+    color: #333;
+    font-size: 14px;
+}
+
+.item-note {
+    font-size: 12px;
+    color: #888;
+    font-style: italic;
+}
+
+.item-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    min-width: 90px;
+}
+
+.item-qty {
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+}
+
+.item-price {
+    font-weight: 600;
+    color: #DB5441;
+    font-size: 14px;
+}

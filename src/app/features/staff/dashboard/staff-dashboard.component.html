@@ -35,8 +35,6 @@
                         <mat-icon class="large-icon">groups</mat-icon>
                         <p class="icon-label">Đang phục vụ</p>
                     </div>
-                    <!-- Mockup có time over picture, có thể để static -->
-                    <div class="time-overlay"><mat-icon class="time-icon">schedule</mat-icon> 45p</div>
                 </ng-container>
                 
                 <ng-container *ngIf="table.status === 'AVAILABLE'">
@@ -48,7 +46,7 @@
 
             <!-- Hành động -->
             <div class="card-footer">
-                <button class="btn-action" *ngIf="table.status === 'OCCUPIED'">
+                <button class="btn-action" *ngIf="table.status === 'OCCUPIED'" (click)="viewOrderDetails(table.id, table.name)">
                     <mat-icon>receipt_long</mat-icon>
                     Xem chi tiết order
                 </button>

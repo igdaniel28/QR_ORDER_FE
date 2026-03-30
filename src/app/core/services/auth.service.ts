@@ -46,7 +46,10 @@ export class AuthService {
             if (Date.now() > expiryTime) {
                 // Token đã quá hạn 24 giờ, tự động xóa
                 console.warn('[Auth] Token hết hạn, tự động đăng xuất.');
-                this.logout();
+                this.clearLocalData();
+                if (typeof window !== 'undefined') {
+                    window.location.reload(); // Hoặc điều hướng về trang login nếu cần thiết
+                }
                 return null;
             }
         }

@@ -20,6 +20,7 @@ export class CashierPaymentModalComponent implements OnInit {
   
   orderId: number | null = null;
   totalPrice: number = 0;
+  orderItems: any[] = [];
   
   isLoadingActiveOrder = true;
   isProcessingPayment = false;
@@ -44,6 +45,7 @@ export class CashierPaymentModalComponent implements OnInit {
         if (res?.data) {
           this.orderId = res.data.id;
           this.totalPrice = res.data.totalPrice;
+          this.orderItems = res.data.items || [];
         }
         this.isLoadingActiveOrder = false;
       },

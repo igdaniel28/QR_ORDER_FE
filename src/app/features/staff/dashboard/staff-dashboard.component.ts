@@ -1,8 +1,13 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, OnDestroy, inject, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { MatIconModule } from '@angular/material/icon';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { Subscription, Subject, interval } from 'rxjs';
+import { debounceTime } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
+import { WebsocketService } from '../../../core/services/websocket.service';
+import { StaffOrderModalComponent } from '../components/staff-order-modal/staff-order-modal.component';
 
 export interface Table {
     id: number;
@@ -15,12 +20,15 @@ type TabType = 'ALL' | 'OCCUPIED' | 'AVAILABLE';
 @Component({
     selector: 'app-staff-dashboard',
     standalone: true,
-    imports: [CommonModule, MatIconModule],
+    imports: [CommonModule, MatIconModule, MatDialogModule],
     templateUrl: './staff-dashboard.component.html',
     styleUrl: './staff-dashboard.component.css'
 })
-export class StaffDashboardComponent implements OnInit {
+export class StaffDashboardComponent implements OnInit, OnDestroy {
     private http = inject(HttpClient);
+    private dialog = inject(MatDialog);
+    private platformId = inject(PLATFORM_ID);
+    private wsService = inject(WebsocketService);
     
     tables: Table[] = [];
     occupiedTables: Table[] = [];
@@ -29,12 +37,32 @@ export class StaffDashboardComponent implements OnInit {
     selectedTab: TabType = 'ALL';
     isLoading = true;
 
+    private reloadTrigger = new Subject<void>();
+    private pollingSub?: Subscription;
+    private wsSub?: Subscription;
+
     ngOnInit() {
         this.loadTables();
+
+        if (isPlatformBrowser(this.platformId)) {
+            this.reloadTrigger.pipe(
+                debounceTime(500)
+            ).subscribe(() => {
+                this.loadTables(true);
+            });
+
+            this.pollingSub = interval(5000).subscribe(() => {
+                this.reloadTrigger.next();
+            });
+
+            this.wsSub = this.wsService.orderUpdates$.subscribe(() => {
+                this.reloadTrigger.next();
+            });
+        }
     }
 
-    loadTables() {
-        this.isLoading = true;
+    loadTables(isPolling = false) {
+        if (!isPolling) this.isLoading = true;
         this.http.get<any>(`${environment.apiUrl}/api/tables`).subscribe({
             next: (res) => {
                 if (res?.data) {
@@ -59,5 +87,19 @@ export class StaffDashboardComponent implements OnInit {
         if (this.selectedTab === 'OCCUPIED') return this.occupiedTables;
         if (this.selectedTab === 'AVAILABLE') return this.emptyTables;
         return this.tables;
+    }
+
+    viewOrderDetails(tableId: number, tableName: string) {
+        this.dialog.open(StaffOrderModalComponent, {
+            width: '600px',
+            data: { tableId, tableName },
+            autoFocus: false
+        });
+    }
+
+    ngOnDestroy() {
+        this.reloadTrigger.complete();
+        if (this.pollingSub) this.pollingSub.unsubscribe();
+        if (this.wsSub) this.wsSub.unsubscribe();
     }
 }

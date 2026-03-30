@@ -1,0 +1,136 @@
+.modal-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #4a3628;
+    margin: 0;
+    padding: 20px 24px 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-title mat-icon {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    color: #cf8e55;
+}
+
+.modal-content {
+    padding: 20px 24px;
+    min-height: 200px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.loading-state, .error-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 150px;
+    color: #666;
+    gap: 12px;
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+.order-summary {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: #fdfaf7;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #f0e6dd;
+}
+
+.order-summary span {
+    font-size: 15px;
+    color: #555;
+}
+
+.total-price {
+    color: #e53935;
+    font-size: 16px;
+}
+
+.items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px dashed #ddd;
+}
+
+.item-row:last-child {
+    border-bottom: none;
+}
+
+.item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.item-name {
+    font-weight: 500;
+    color: #333;
+    font-size: 15px;
+}
+
+.item-note {
+    font-size: 13px;
+    color: #888;
+    font-style: italic;
+}
+
+.item-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    min-width: 100px;
+}
+
+.item-qty {
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+}
+
+.item-price {
+    font-weight: 600;
+    color: #333;
+}
+
+.modal-actions {
+    padding: 10px 24px 20px;
+    border-top: 1px solid #eee;
+}
+
+.btn-cancel {
+    background: #f5f5f5;
+    color: #444;
+    border-radius: 8px;
+    padding: 0 20px;
+    font-weight: 500;
+}
+
+.btn-cancel:hover {
+    background: #e0e0e0;
+}

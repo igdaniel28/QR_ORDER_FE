@@ -66,7 +66,17 @@ export class AddPromotionModalComponent {
     }
 
     const val = this.form.value;
-    const startDate = new Date(`${this.startYear}-${this.startMonth}-${this.startDay}T00:00:00`).toISOString();
+    const now = new Date();
+    let startDate = '';
+    
+    if (Number(this.startYear) === now.getFullYear() &&
+        Number(this.startMonth) === (now.getMonth() + 1) &&
+        Number(this.startDay) === now.getDate()) {
+      now.setMinutes(now.getMinutes() + 1); // Cấp thêm 1 phút tránh lỗi trễ mạng với BE (mốc hiện tại)
+      startDate = now.toISOString();
+    } else {
+      startDate = new Date(`${this.startYear}-${this.startMonth}-${this.startDay}T00:00:00`).toISOString();
+    }
     const endDate   = new Date(`${this.endYear}-${this.endMonth}-${this.endDay}T23:59:59`).toISOString();
 
     const requestData = {

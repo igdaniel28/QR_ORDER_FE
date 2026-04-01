@@ -1,5 +1,5 @@
 <div class="modal-container">
-    <h2 mat-dialog-title>Thêm bàn mới</h2>
+    <h2 mat-dialog-title>{{ data?.isEdit ? 'Cập nhật bàn' : 'Thêm bàn mới' }}</h2>
 
     <mat-dialog-content>
         <form [formGroup]="tableForm" (ngSubmit)="onSubmit()">
@@ -20,7 +20,7 @@
     <mat-dialog-actions align="end">
         <button class="btn-cancel" (click)="onCancel()">Hủy bỏ</button>
         <button class="btn-save" [disabled]="tableForm.invalid" (click)="onSubmit()">
-            Lưu bàn mới
+            {{ data?.isEdit ? 'Cập nhật' : 'Lưu bàn mới' }}
         </button>
     </mat-dialog-actions>
 </div>

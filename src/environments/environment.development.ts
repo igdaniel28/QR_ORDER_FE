@@ -1,5 +1,5 @@
 export const environment = {
     production: false,
-    apiUrl: 'https://7087-2405-4803-f4fe-aa70-6136-f9d5-cb40-9.ngrok-free.app',
-    feUrl: 'http://192.168.1.232:4200'
+    apiUrl: 'https://cf94-2401-d800-25d-e88a-7c9e-a0ee-ccf5-cd1c.ngrok-free.app',
+    feUrl: 'http://172.20.10.2:4200'
 };

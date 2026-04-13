@@ -25,6 +25,7 @@ export class OrderHistoryComponent implements OnInit, OnDestroy {
     orderData: ActiveOrderResponse['data'] = null;
     isLoading = true;
     private wsSub?: Subscription;
+    private pollingInterval: any;
 
     ngOnInit(): void {
         // Guard: chỉ chạy trên Browser, tránh crash khi SSR
@@ -62,6 +63,13 @@ export class OrderHistoryComponent implements OnInit, OnDestroy {
                 }
             });
         });
+
+        // Polling backup mỗi 3 giây: đảm bảo đồng bộ ngay cả khi WebSocket chậm/miss
+        this.pollingInterval = setInterval(() => {
+            this.ngZone.run(() => {
+                this.fetchActiveOrder(tableId, true);
+            });
+        }, 3000);
     }
 
     fetchActiveOrder(tableId: number, isPolling = false) {
@@ -85,6 +93,11 @@ export class OrderHistoryComponent implements OnInit, OnDestroy {
                         this.snackBar.open('Đơn hàng của bàn bạn đã được thanh toán. Cảm ơn quý khách!', 'Đóng', { duration: 5000 });
                     }
                     this.orderData = null;
+                    // Dừng polling khi đã thanh toán xong
+                    if (this.pollingInterval) {
+                        clearInterval(this.pollingInterval);
+                        this.pollingInterval = null;
+                    }
                 } else {
                     console.error('Lỗi lấy lịch sử:', err);
                 }
@@ -109,6 +122,9 @@ export class OrderHistoryComponent implements OnInit, OnDestroy {
     ngOnDestroy(): void {
         if (this.wsSub) {
             this.wsSub.unsubscribe();
+        }
+        if (this.pollingInterval) {
+            clearInterval(this.pollingInterval);
         }
     }
 }

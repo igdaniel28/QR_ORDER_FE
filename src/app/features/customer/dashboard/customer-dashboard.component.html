@@ -31,7 +31,7 @@
     <!-- ===== ƯU ĐÃI CỰC HOT (PROMOTION) ===== -->
     <div class="promotion-section" *ngIf="!isSearching && currentPromotion">
         <h2 class="section-title">Ưu đãi cực hot</h2>
-        <div class="promo-card">
+        <div class="promo-card promo-transition" [ngClass]="{'fade-out': isFading}">
             <div class="promo-content">
                 <h3 class="promo-name">{{ currentPromotion.name }}</h3>
                 <p class="promo-desc">{{ currentPromotion.description }}</p>

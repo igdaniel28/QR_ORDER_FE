@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, PLATFORM_ID, Inject } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy, PLATFORM_ID, Inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { CategoryFilterComponent } from '../components/category-filter/category-filter.component';
@@ -18,7 +18,7 @@ import { PromotionService, Promotion } from '../services/promotion.service';
     templateUrl: './customer-dashboard.component.html',
     styleUrl: './customer-dashboard.component.css'
 })
-export class CustomerDashboardComponent implements OnInit {
+export class CustomerDashboardComponent implements OnInit, OnDestroy {
     private http = inject(HttpClient);
     private orderService = inject(OrderService);
     private cartService = inject(CartService);
@@ -29,7 +29,12 @@ export class CustomerDashboardComponent implements OnInit {
     selectedCategoryId: number | null = null;
     isSearching = false;
     currentKeyword = '';
+    
+    promotionsList: Promotion[] = [];
     currentPromotion: Promotion | null = null;
+    currentPromoIndex = 0;
+    promoInterval: any;
+    isFading = false;
 
     ngOnInit(): void {
         // Guard: chỉ chạy trên Browser, tránh crash khi SSR
@@ -71,12 +76,33 @@ export class CustomerDashboardComponent implements OnInit {
         this.promotionService.getPromotions().subscribe({
             next: (res) => {
                 if (res.status === 200 && res.data && res.data.content && res.data.content.length > 0) {
-                    // Lấy promotion đầu tiên
-                    this.currentPromotion = res.data.content[0];
+                    this.promotionsList = res.data.content;
+                    this.currentPromotion = this.promotionsList[0];
+                    if (this.promotionsList.length > 1) {
+                        this.startPromoSlider();
+                    }
                 }
             },
             error: (err) => console.error('Lỗi lấy Promotion:', err)
         });
+    }
+
+    startPromoSlider() {
+        if (!isPlatformBrowser(this.platformId)) return;
+        this.promoInterval = setInterval(() => {
+            this.isFading = true;
+            setTimeout(() => {
+                this.currentPromoIndex = (this.currentPromoIndex + 1) % this.promotionsList.length;
+                this.currentPromotion = this.promotionsList[this.currentPromoIndex];
+                this.isFading = false;
+            }, 300); // 300ms fade out
+        }, 3000); // Chuyển sau mỗi 3 giây
+    }
+
+    ngOnDestroy() {
+        if (this.promoInterval) {
+            clearInterval(this.promoInterval);
+        }
     }
 
     onCategoryChange(categoryId: number | null) {

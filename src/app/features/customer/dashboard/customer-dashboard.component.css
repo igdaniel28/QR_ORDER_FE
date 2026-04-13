@@ -1,4 +1,4 @@
-﻿.dashboard {
+.dashboard {
     width: 100%;
     padding-bottom: 70px;
     /* NhÆ°á»ng chá»— Ä‘á»ƒ khÃ´ng bá»‹ khuáº¥t ná»™i dung dÆ°á»›i Ä‘Ã¡y */
@@ -114,6 +114,14 @@
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
     /* Viền mờ nhẹ nhàng */
     min-height: 100px;
+}
+
+.promo-transition {
+    transition: opacity 0.3s ease-in-out;
+}
+
+.fade-out {
+    opacity: 0;
 }
 
 .promo-content {
